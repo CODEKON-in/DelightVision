@@ -9,7 +9,11 @@
       "en": "Everything for your wedding, handled by one team.",
       "ta": ""
     },
-    "services": ["decoration", "food", "photography-videography"],
+    "services": [
+      "decoration",
+      "food",
+      "photography-videography"
+    ],
     "pricing": {
       "type": "starting",
       "amount": 85000,
@@ -19,63 +23,248 @@
     "popular": true,
     "image": "/images/packages/complete.jpg",
     "detail": {
-      "badge": { "en": "Most Popular", "ta": "" },
-      "subtitle": { "en": "Every service, one team, one number to call.", "ta": "" },
-      "about": { "en": "This is the package most families take, because it removes the job of coordinating separate vendors. Decoration, catering, photography, video, the printed album and the edit all run off one plan and one schedule, so the caterer knows when the ceremony will overrun and the photographer knows when the food is being served. You deal with one person throughout, and there is nobody left to chase on the day.", "ta": "" },
+      "badge": {
+        "en": "Most Popular",
+        "ta": ""
+      },
+      "subtitle": {
+        "en": "Every service, one team, one number to call.",
+        "ta": ""
+      },
+      "about": {
+        "en": "This is the package most families take, because it removes the job of coordinating separate vendors. Decoration, catering, photography, video, the printed album and the edit all run off one plan and one schedule, so the caterer knows when the ceremony will overrun and the photographer knows when the food is being served. You deal with one person throughout, and there is nobody left to chase on the day.",
+        "ta": ""
+      },
       "highlights": [
-        { "label": { "en": "Services Included", "ta": "" }, "value": { "en": "All three, one schedule", "ta": "" }, "level": 5 },
-        { "label": { "en": "Team On The Day", "ta": "" }, "value": { "en": "One coordinator, one contact", "ta": "" }, "level": 5 },
-        { "label": { "en": "Booking Notice", "ta": "" }, "value": { "en": "6 weeks in advance", "ta": "" }, "level": 3 }
+        {
+          "label": {
+            "en": "Services Included",
+            "ta": ""
+          },
+          "value": {
+            "en": "All three, one schedule",
+            "ta": ""
+          },
+          "level": 5
+        },
+        {
+          "label": {
+            "en": "Team On The Day",
+            "ta": ""
+          },
+          "value": {
+            "en": "One coordinator, one contact",
+            "ta": ""
+          },
+          "level": 5
+        },
+        {
+          "label": {
+            "en": "Booking Notice",
+            "ta": ""
+          },
+          "value": {
+            "en": "6 weeks in advance",
+            "ta": ""
+          },
+          "level": 3
+        }
       ],
-      "notice": { "en": "Booking notice: 6 weeks in advance", "ta": "" },
-      "conditions": { "en": "Any service can be swapped out on a call", "ta": "" }
+      "notice": {
+        "en": "Booking notice: 6 weeks in advance",
+        "ta": ""
+      },
+      "conditions": {
+        "en": "Any service can be swapped out on a call",
+        "ta": ""
+      }
     },
     "priceTiers": [
       {
-        "name": { "en": "Bronze", "ta": "" },
-        "blurb": { "en": "The four essentials: decoration, catering, photography and videography.", "ta": "" },
-        "price": { "en": "₹85,000", "ta": "" },
-        "about": { "en": "The essential four — your venue decorated, your guests fed, and the ceremony photographed and filmed, all run off one coordinated schedule. The printed album and video edit aren't included at this level; add them separately, or step up to Silver or Gold to have them built in.", "ta": "" },
-        "decorationIds": ["design-007", "design-005", "design-008"],
-        "services": ["decoration", "food", "photography-videography"],
+        "name": {
+          "en": "Bronze",
+          "ta": ""
+        },
+        "blurb": {
+          "en": "The four essentials: decoration, catering, photography and videography.",
+          "ta": ""
+        },
+        "price": {
+          "en": "₹85,000",
+          "ta": ""
+        },
+        "about": {
+          "en": "The essential four — your venue decorated, your guests fed, and the ceremony photographed and filmed, all run off one coordinated schedule. The printed album and video edit aren't included at this level; add them separately, or step up to Silver or Gold to have them built in.",
+          "ta": ""
+        },
+        "decorationIds": [
+          "design-007",
+          "design-005",
+          "design-008"
+        ],
+        "services": [
+          "decoration",
+          "food",
+          "photography-videography"
+        ],
         "complimentaryItems": [
-          { "label": { "en": "Premium Pen Drive", "ta": "" }, "description": { "en": "Your photographs and films delivered on a premium pen drive, in a presentation box.", "ta": "" }}
+          {
+            "label": {
+              "en": "Premium Pen Drive",
+              "ta": ""
+            },
+            "description": {
+              "en": "Your photographs and films delivered on a premium pen drive, in a presentation box.",
+              "ta": ""
+            }
+          }
         ]
       },
       {
-        "name": { "en": "Silver", "ta": "" },
-        "blurb": { "en": "Everything in Bronze, plus a designed and printed photo album.", "ta": "" },
-        "price": { "en": "₹1,15,000", "ta": "" },
-        "about": { "en": "Builds on the Bronze essentials by adding a professionally designed and printed photo album, so the day is kept in print as well as on screen — still all coordinated by one team.", "ta": "" },
-        "decorationIds": ["design-001", "design-003", "design-009"],
-        "services": ["decoration", "food", "photography-videography"],
-        "complimentaryItems": [
-          { "label": { "en": "Premium Pen Drive", "ta": "" }, "description": { "en": "Your photographs and films delivered on a premium pen drive, in a presentation box.", "ta": "" }},
-          { "label": { "en": "Album Storage Box", "ta": "" }, "description": { "en": "A protective box for the printed album.", "ta": "" }}
+        "name": {
+          "en": "Silver",
+          "ta": ""
+        },
+        "blurb": {
+          "en": "Everything in Bronze, plus a designed and printed photo album.",
+          "ta": ""
+        },
+        "price": {
+          "en": "₹1,15,000",
+          "ta": ""
+        },
+        "about": {
+          "en": "Builds on the Bronze essentials by adding a professionally designed and printed photo album, so the day is kept in print as well as on screen — still all coordinated by one team.",
+          "ta": ""
+        },
+        "decorationIds": [
+          "design-001",
+          "design-003",
+          "design-009"
         ],
-        "extras": [{ "en": "Tour Photography", "ta": "" }, { "en": "Tour Organizing", "ta": "" }]
+        "services": [
+          "decoration",
+          "food",
+          "photography-videography"
+        ],
+        "complimentaryItems": [
+          {
+            "label": {
+              "en": "Premium Pen Drive",
+              "ta": ""
+            },
+            "description": {
+              "en": "Your photographs and films delivered on a premium pen drive, in a presentation box.",
+              "ta": ""
+            }
+          },
+          {
+            "label": {
+              "en": "Album Storage Box",
+              "ta": ""
+            },
+            "description": {
+              "en": "A protective box for the printed album.",
+              "ta": ""
+            }
+          }
+        ],
+        "extras": [
+          {
+            "en": "Tour Photography",
+            "ta": ""
+          },
+          {
+            "en": "Tour Organizing",
+            "ta": ""
+          }
+        ]
       },
       {
-        "name": { "en": "Gold", "ta": "" },
-        "blurb": { "en": "The complete package — every service, including full photo and video editing.", "ta": "" },
-        "price": { "en": "₹1,50,000", "ta": "" },
-        "about": { "en": "Nothing left to arrange separately: decoration, catering, photography, videography, the printed album, and both photo and video editing, all run by one team on one schedule. Built for couples who want the entire day handled end to end.", "ta": "" },
-        "decorationIds": ["design-002", "design-006", "design-004"],
-        "services": ["decoration", "food", "photography-videography"],
-        "complimentaryItems": [
-          { "label": { "en": "Premium Pen Drive", "ta": "" }, "description": { "en": "Your photographs and films delivered on a premium pen drive, in a presentation box.", "ta": "" }},
-          { "label": { "en": "Album Storage Box", "ta": "" }, "description": { "en": "A protective box for the printed album.", "ta": "" }},
-          { "label": { "en": "Travel Suitcase", "ta": "" }, "description": { "en": "A branded travel suitcase, included with the package.", "ta": "" }}
+        "name": {
+          "en": "Gold",
+          "ta": ""
+        },
+        "blurb": {
+          "en": "The complete package — every service, including full photo and video editing.",
+          "ta": ""
+        },
+        "price": {
+          "en": "₹1,50,000",
+          "ta": ""
+        },
+        "about": {
+          "en": "Nothing left to arrange separately: decoration, catering, photography, videography, the printed album, and both photo and video editing, all run by one team on one schedule. Built for couples who want the entire day handled end to end.",
+          "ta": ""
+        },
+        "decorationIds": [
+          "design-002",
+          "design-006",
+          "design-004"
         ],
-        "extras": [{ "en": "Tour Photography", "ta": "" }, { "en": "Tour Organizing", "ta": "" }]
+        "services": [
+          "decoration",
+          "food",
+          "photography-videography"
+        ],
+        "complimentaryItems": [
+          {
+            "label": {
+              "en": "Premium Pen Drive",
+              "ta": ""
+            },
+            "description": {
+              "en": "Your photographs and films delivered on a premium pen drive, in a presentation box.",
+              "ta": ""
+            }
+          },
+          {
+            "label": {
+              "en": "Album Storage Box",
+              "ta": ""
+            },
+            "description": {
+              "en": "A protective box for the printed album.",
+              "ta": ""
+            }
+          },
+          {
+            "label": {
+              "en": "Travel Suitcase",
+              "ta": ""
+            },
+            "description": {
+              "en": "A branded travel suitcase, included with the package.",
+              "ta": ""
+            }
+          }
+        ],
+        "extras": [
+          {
+            "en": "Tour Photography",
+            "ta": ""
+          },
+          {
+            "en": "Tour Organizing",
+            "ta": ""
+          }
+        ]
       }
     ]
   },
   {
     "id": "photo-video",
-    "name": { "en": "Photo & Video Combo", "ta": "" },
-    "blurb": { "en": "Every memory captured, edited and printed.", "ta": "" },
-    "services": ["photography-videography"],
+    "name": {
+      "en": "Photo & Video Combo",
+      "ta": ""
+    },
+    "blurb": {
+      "en": "Every memory captured, edited and printed.",
+      "ta": ""
+    },
+    "services": [
+      "photography-videography"
+    ],
     "pricing": {
       "type": "starting",
       "amount": 55000,
@@ -85,63 +274,244 @@
     "popular": false,
     "image": "/images/packages/photo-video.jpg",
     "detail": {
-      "badge": { "en": "For The Memories", "ta": "" },
-      "subtitle": { "en": "Everything that outlives the day, from shoot to printed album.", "ta": "" },
-      "about": { "en": "Take this when the hall and the food are already arranged and you only need the recording side handled. The same team shoots the photographs and the video, which matters more than it sounds — two crews from different companies end up standing in each other's frames. Editing and the printed album are included, so nothing is left half finished after the wedding.", "ta": "" },
+      "badge": {
+        "en": "For The Memories",
+        "ta": ""
+      },
+      "subtitle": {
+        "en": "Everything that outlives the day, from shoot to printed album.",
+        "ta": ""
+      },
+      "about": {
+        "en": "Take this when the hall and the food are already arranged and you only need the recording side handled. The same team shoots the photographs and the video, which matters more than it sounds — two crews from different companies end up standing in each other's frames. Editing and the printed album are included, so nothing is left half finished after the wedding.",
+        "ta": ""
+      },
       "highlights": [
-        { "label": { "en": "Services Included", "ta": "" }, "value": { "en": "Shoot, edit and album", "ta": "" }, "level": 5 },
-        { "label": { "en": "Crew On The Day", "ta": "" }, "value": { "en": "One crew, photo and video", "ta": "" }, "level": 4 },
-        { "label": { "en": "Delivery Time", "ta": "" }, "value": { "en": "5-6 weeks for everything", "ta": "" }, "level": 4 }
+        {
+          "label": {
+            "en": "Services Included",
+            "ta": ""
+          },
+          "value": {
+            "en": "Shoot, edit and album",
+            "ta": ""
+          },
+          "level": 5
+        },
+        {
+          "label": {
+            "en": "Crew On The Day",
+            "ta": ""
+          },
+          "value": {
+            "en": "One crew, photo and video",
+            "ta": ""
+          },
+          "level": 4
+        },
+        {
+          "label": {
+            "en": "Delivery Time",
+            "ta": ""
+          },
+          "value": {
+            "en": "5-6 weeks for everything",
+            "ta": ""
+          },
+          "level": 4
+        }
       ],
-      "notice": { "en": "Booking notice: 4 weeks in advance", "ta": "" },
-      "conditions": { "en": "Pre-wedding shoot and drone coverage available as add-ons", "ta": "" }
+      "notice": {
+        "en": "Booking notice: 4 weeks in advance",
+        "ta": ""
+      },
+      "conditions": {
+        "en": "Pre-wedding shoot and drone coverage available as add-ons",
+        "ta": ""
+      }
     },
     "priceTiers": [
       {
-        "name": { "en": "Bronze", "ta": "" },
-        "blurb": { "en": "Photography and videography coverage for the day.", "ta": "" },
-        "price": { "en": "₹55,000", "ta": "" },
+        "name": {
+          "en": "Bronze",
+          "ta": ""
+        },
+        "blurb": {
+          "en": "Photography and videography coverage for the day.",
+          "ta": ""
+        },
+        "price": {
+          "en": "₹55,000",
+          "ta": ""
+        },
         "image": "/images/packages/photo-video-bronze.jpg",
-        "about": { "en": "Just the shoot — one crew covering both photography and video for the ceremony and reception. Editing and the album aren't included at this level; add them separately, or step up to Silver or Gold to have them built in.", "ta": "" },
-        "services": ["traditional-photography", "traditional-videography", "album-design"],
+        "about": {
+          "en": "Just the shoot — one crew covering both photography and video for the ceremony and reception. Editing and the album aren't included at this level; add them separately, or step up to Silver or Gold to have them built in.",
+          "ta": ""
+        },
+        "services": [
+          "traditional-photography",
+          "traditional-videography",
+          "album-design"
+        ],
         "complimentaryItems": [
-          { "label": { "en": "Premium Pen Drive", "ta": "" }, "description": { "en": "Your photographs and films delivered on a premium pen drive, in a presentation box.", "ta": "" }}
+          {
+            "label": {
+              "en": "Premium Pen Drive",
+              "ta": ""
+            },
+            "description": {
+              "en": "Your photographs and films delivered on a premium pen drive, in a presentation box.",
+              "ta": ""
+            }
+          }
         ]
       },
       {
-        "name": { "en": "Silver", "ta": "" },
-        "blurb": { "en": "Adds full photo and video editing to the shoot.", "ta": "" },
-        "price": { "en": "₹75,000", "ta": "" },
+        "name": {
+          "en": "Silver",
+          "ta": ""
+        },
+        "blurb": {
+          "en": "Adds full photo and video editing to the shoot.",
+          "ta": ""
+        },
+        "price": {
+          "en": "₹75,000",
+          "ta": ""
+        },
         "image": "/images/packages/photo-video-silver.jpg",
-        "about": { "en": "Everything in Bronze, with both the photographs and the video professionally edited afterward — colour-corrected stills and a finished, edited film rather than raw footage.", "ta": "" },
-        "services": ["candid-photography", "traditional-photography", "cinematic-videography", "album-design", "photo-editing", "video-editing"],
-        "complimentaryItems": [
-          { "label": { "en": "Premium Pen Drive", "ta": "" }, "description": { "en": "Your photographs and films delivered on a premium pen drive, in a presentation box.", "ta": "" }},
-          { "label": { "en": "Framed Portrait", "ta": "" }, "description": { "en": "One framed portrait of the couple, printed and framed for the house.", "ta": "" }}
+        "about": {
+          "en": "Everything in Bronze, with both the photographs and the video professionally edited afterward — colour-corrected stills and a finished, edited film rather than raw footage.",
+          "ta": ""
+        },
+        "services": [
+          "candid-photography",
+          "traditional-photography",
+          "cinematic-videography",
+          "album-design",
+          "photo-editing",
+          "video-editing"
         ],
-        "extras": [{ "en": "Tour Photography", "ta": "" }, { "en": "Tour Organizing", "ta": "" }]
+        "complimentaryItems": [
+          {
+            "label": {
+              "en": "Premium Pen Drive",
+              "ta": ""
+            },
+            "description": {
+              "en": "Your photographs and films delivered on a premium pen drive, in a presentation box.",
+              "ta": ""
+            }
+          },
+          {
+            "label": {
+              "en": "Framed Portrait",
+              "ta": ""
+            },
+            "description": {
+              "en": "One framed portrait of the couple, printed and framed for the house.",
+              "ta": ""
+            }
+          }
+        ],
+        "extras": [
+          {
+            "en": "Tour Photography",
+            "ta": ""
+          },
+          {
+            "en": "Tour Organizing",
+            "ta": ""
+          }
+        ]
       },
       {
-        "name": { "en": "Gold", "ta": "" },
-        "blurb": { "en": "The complete package — shoot, full editing, and a printed album.", "ta": "" },
-        "price": { "en": "₹95,000", "ta": "" },
+        "name": {
+          "en": "Gold",
+          "ta": ""
+        },
+        "blurb": {
+          "en": "The complete package — shoot, full editing, and a printed album.",
+          "ta": ""
+        },
+        "price": {
+          "en": "₹95,000",
+          "ta": ""
+        },
         "image": "/images/packages/photo-video-gold.jpg",
-        "about": { "en": "The full photo-and-video experience: the shoot, complete editing for both photos and video, and a printed album to finish it off. Nothing from the day is left unedited or undelivered.", "ta": "" },
-        "services": ["candid-photography", "traditional-photography", "cinematic-videography", "pre-wedding-photography", "album-design", "photo-editing", "video-editing"],
-        "complimentaryItems": [
-          { "label": { "en": "Premium Pen Drive", "ta": "" }, "description": { "en": "Your photographs and films delivered on a premium pen drive, in a presentation box.", "ta": "" }},
-          { "label": { "en": "Framed Portrait", "ta": "" }, "description": { "en": "One framed portrait of the couple, printed and framed for the house.", "ta": "" }},
-          { "label": { "en": "Travel Suitcase", "ta": "" }, "description": { "en": "A branded travel suitcase, included with the package.", "ta": "" }}
+        "about": {
+          "en": "The full photo-and-video experience: the shoot, complete editing for both photos and video, and a printed album to finish it off. Nothing from the day is left unedited or undelivered.",
+          "ta": ""
+        },
+        "services": [
+          "candid-photography",
+          "traditional-photography",
+          "cinematic-videography",
+          "pre-wedding-photography",
+          "album-design",
+          "photo-editing",
+          "video-editing"
         ],
-        "extras": [{ "en": "Tour Photography", "ta": "" }, { "en": "Tour Organizing", "ta": "" }]
+        "complimentaryItems": [
+          {
+            "label": {
+              "en": "Premium Pen Drive",
+              "ta": ""
+            },
+            "description": {
+              "en": "Your photographs and films delivered on a premium pen drive, in a presentation box.",
+              "ta": ""
+            }
+          },
+          {
+            "label": {
+              "en": "Framed Portrait",
+              "ta": ""
+            },
+            "description": {
+              "en": "One framed portrait of the couple, printed and framed for the house.",
+              "ta": ""
+            }
+          },
+          {
+            "label": {
+              "en": "Travel Suitcase",
+              "ta": ""
+            },
+            "description": {
+              "en": "A branded travel suitcase, included with the package.",
+              "ta": ""
+            }
+          }
+        ],
+        "extras": [
+          {
+            "en": "Tour Photography",
+            "ta": ""
+          },
+          {
+            "en": "Tour Organizing",
+            "ta": ""
+          }
+        ]
       }
     ]
   },
   {
     "id": "decor-catering",
-    "name": { "en": "Decor & Catering Combo", "ta": "" },
-    "blurb": { "en": "We dress the venue and feed your guests.", "ta": "" },
-    "services": ["decoration", "food"],
+    "name": {
+      "en": "Decor & Catering Combo",
+      "ta": ""
+    },
+    "blurb": {
+      "en": "We dress the venue and feed your guests.",
+      "ta": ""
+    },
+    "services": [
+      "decoration",
+      "food"
+    ],
     "pricing": {
       "type": "starting",
       "amount": 40000,
@@ -151,41 +521,143 @@
     "popular": false,
     "image": "/images/packages/decor-catering.jpg",
     "detail": {
-      "badge": { "en": "Venue & Guests", "ta": "" },
-      "subtitle": { "en": "The hall dressed and the guests fed, run by one team.", "ta": "" },
-      "about": { "en": "Decoration and catering are the two jobs that need the venue at the same time, and running them separately is where most wedding-day arguments start. Booked together, one team plans the floor: where the counters go, how the guests move, and which lighting is on while the food is served. Handy if you already have your own photographer.", "ta": "" },
+      "badge": {
+        "en": "Venue & Guests",
+        "ta": ""
+      },
+      "subtitle": {
+        "en": "The hall dressed and the guests fed, run by one team.",
+        "ta": ""
+      },
+      "about": {
+        "en": "Decoration and catering are the two jobs that need the venue at the same time, and running them separately is where most wedding-day arguments start. Booked together, one team plans the floor: where the counters go, how the guests move, and which lighting is on while the food is served. Handy if you already have your own photographer.",
+        "ta": ""
+      },
       "highlights": [
-        { "label": { "en": "Services Included", "ta": "" }, "value": { "en": "Full decor and catering", "ta": "" }, "level": 4 },
-        { "label": { "en": "Venue Planning", "ta": "" }, "value": { "en": "One floor plan for both", "ta": "" }, "level": 5 },
-        { "label": { "en": "Minimum Guests", "ta": "" }, "value": { "en": "100 plates", "ta": "" }, "level": 3 }
+        {
+          "label": {
+            "en": "Services Included",
+            "ta": ""
+          },
+          "value": {
+            "en": "Full decor and catering",
+            "ta": ""
+          },
+          "level": 4
+        },
+        {
+          "label": {
+            "en": "Venue Planning",
+            "ta": ""
+          },
+          "value": {
+            "en": "One floor plan for both",
+            "ta": ""
+          },
+          "level": 5
+        },
+        {
+          "label": {
+            "en": "Minimum Guests",
+            "ta": ""
+          },
+          "value": {
+            "en": "100 plates",
+            "ta": ""
+          },
+          "level": 3
+        }
       ],
-      "notice": { "en": "Booking notice: 3 weeks in advance", "ta": "" },
-      "conditions": { "en": "Guest count can be adjusted up to 3 days before the function", "ta": "" }
+      "notice": {
+        "en": "Booking notice: 3 weeks in advance",
+        "ta": ""
+      },
+      "conditions": {
+        "en": "Guest count can be adjusted up to 3 days before the function",
+        "ta": ""
+      }
     },
     "priceTiers": [
       {
-        "name": { "en": "Bronze", "ta": "" },
-        "blurb": { "en": "Standard decor and a set menu for up to 100 guests.", "ta": "" },
-        "price": { "en": "₹40,000", "ta": "" },
-        "about": { "en": "Standard decoration for the stage and entrance, paired with a set catering menu for up to 100 guests, run by one team on one floor plan.", "ta": "" },
-        "decorationIds": ["design-003", "design-005", "design-007"],
-        "services": ["decoration", "food"]
+        "name": {
+          "en": "Bronze",
+          "ta": ""
+        },
+        "blurb": {
+          "en": "Standard decor and a set menu for up to 100 guests.",
+          "ta": ""
+        },
+        "price": {
+          "en": "₹40,000",
+          "ta": ""
+        },
+        "about": {
+          "en": "Standard decoration for the stage and entrance, paired with a set catering menu for up to 100 guests, run by one team on one floor plan.",
+          "ta": ""
+        },
+        "decorationIds": [
+          "design-003",
+          "design-005",
+          "design-007"
+        ],
+        "services": [
+          "decoration",
+          "food"
+        ]
       },
       {
-        "name": { "en": "Silver", "ta": "" },
-        "blurb": { "en": "Fuller venue decor and an expanded menu.", "ta": "" },
-        "price": { "en": "₹55,000", "ta": "" },
-        "about": { "en": "Decoration extended to cover more of the venue — pillars and additional seating areas — alongside a catering menu expanded with more dishes and a live counter.", "ta": "" },
-        "decorationIds": ["design-001", "design-004", "design-008"],
-        "services": ["decoration", "food"]
+        "name": {
+          "en": "Silver",
+          "ta": ""
+        },
+        "blurb": {
+          "en": "Fuller venue decor and an expanded menu.",
+          "ta": ""
+        },
+        "price": {
+          "en": "₹55,000",
+          "ta": ""
+        },
+        "about": {
+          "en": "Decoration extended to cover more of the venue — pillars and additional seating areas — alongside a catering menu expanded with more dishes and a live counter.",
+          "ta": ""
+        },
+        "decorationIds": [
+          "design-001",
+          "design-004",
+          "design-008"
+        ],
+        "services": [
+          "decoration",
+          "food"
+        ]
       },
       {
-        "name": { "en": "Gold", "ta": "" },
-        "blurb": { "en": "Full venue decor and a premium multi-course menu.", "ta": "" },
-        "price": { "en": "₹72,000", "ta": "" },
-        "about": { "en": "The full venue dressed top to bottom, paired with a premium multi-course menu including live counters and dessert stations — the complete decor-and-catering experience for a larger guest list.", "ta": "" },
-        "decorationIds": ["design-002", "design-006", "design-009"],
-        "services": ["decoration", "food"]
+        "name": {
+          "en": "Gold",
+          "ta": ""
+        },
+        "blurb": {
+          "en": "Full venue decor and a premium multi-course menu.",
+          "ta": ""
+        },
+        "price": {
+          "en": "₹72,000",
+          "ta": ""
+        },
+        "about": {
+          "en": "The full venue dressed top to bottom, paired with a premium multi-course menu including live counters and dessert stations — the complete decor-and-catering experience for a larger guest list.",
+          "ta": ""
+        },
+        "decorationIds": [
+          "design-002",
+          "design-006",
+          "design-009"
+        ],
+        "services": [
+          "decoration",
+          "food"
+        ]
       }
     ]
   }

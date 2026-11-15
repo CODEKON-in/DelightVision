@@ -12,7 +12,7 @@
     },
     "pricing": {
       "type": "starting",
-      "amount": 25000,
+      "amount": 3500,
       "currency": "INR",
       "unit": "service"
     },
@@ -204,7 +204,7 @@
           "en": "Outdoor Floral Mandap",
           "ta": ""
         },
-        "image": "/images/decorations/pillar-mandap.jpg",
+        "image": "/images/decorations/outdoor-floral-mandap-3.jpg",
         "badge": {
           "en": "New",
           "ta": ""
@@ -617,7 +617,7 @@
     },
     "pricing": {
       "type": "starting",
-      "amount": 20000,
+      "amount": 25000,
       "currency": "INR",
       "unit": "service"
     },
