@@ -1,4 +1,5 @@
 import { createElement, type ReactNode } from "react";
+import { Price } from "./Price";
 import { AnimatedIcon } from "./AnimatedIcon";
 import { Button } from "./Button";
 import { LevelDots } from "./LevelDots";
@@ -62,6 +63,7 @@ export function ServiceBody({
           src={service.image}
           alt={service.name}
           sizes="(min-width: 640px) 672px, 100vw"
+          loading="eager"
           className="aspect-4/3 w-full sm:aspect-16/9 [@media(max-height:500px)]:max-h-[38svh]"
         />
         {d.badge && (
@@ -112,7 +114,7 @@ export function ServiceBody({
           {service.price && (
             <p className="type-price mt-5 inline-block rounded-full border border-gold/40 bg-cream/60 px-5 py-2 text-lg text-ink">
               {/* Sample price — set in content/*.json */}
-              {service.price}
+              <Price value={service.price} />
             </p>
           )}
         </div>

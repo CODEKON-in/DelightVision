@@ -8,7 +8,7 @@ export type LocalizedText = Partial<Record<Language, string>> | string;
 
 export type PriceInfo = {
   type?: string;
-  amount?: number;
+  amount?: number | string;
   currency?: string;
   unit?: string;
   label?: LocalizedText;
@@ -74,7 +74,7 @@ export type DecorationDesign = {
    code: the client adds, renames or removes them without touching the site,
    and a package refers to one by its `id`. */
 export type SubService = {
-  /* What a package points at, e.g. "candid-photography". Falls back to a
+  /* What a package points at, e.g. "album-design". Falls back to a
      slug of the name, so an entry added without one still works. */
   id?: string;
   name: LocalizedText;

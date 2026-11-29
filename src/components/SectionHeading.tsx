@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Flourish } from "./Flourish";
-import { settleIfStalled } from "../lib/motion";
+import { prefersReducedMotion, settleIfStalled } from "../lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,8 +21,7 @@ export function SectionHeading({
 
   useLayoutEffect(() => {
     const el = titleRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || prefersReducedMotion()) return;
 
     let settle = 0;
     const ctx = gsap.context(() => {
@@ -55,12 +54,10 @@ export function SectionHeading({
 
       <h2
         ref={titleRef}
-        className={[
-          /* Cormorant's x-height is low, so a section title needs more
-             point size than a sans would to carry the same weight on the
-             page. leading-[1.15] keeps a two-line title from opening up. */
-          "title-sheen title-sheen-light type-heading text-[clamp(2.125rem,8vw,3rem)] leading-[1.15] text-charcoal",
-        ].join(" ")}
+        /* Cormorant's x-height is low, so a section title needs more
+           point size than a sans would to carry the same weight on the
+           page. leading-[1.15] keeps a two-line title from opening up. */
+        className="title-sheen type-heading text-[clamp(2.125rem,8vw,3rem)] leading-[1.15] text-charcoal"
       >
         {title}
       </h2>

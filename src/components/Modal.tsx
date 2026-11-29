@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import gsap from "gsap";
-import { settleIfStalled } from "../lib/motion";
+import { lockPage, prefersReducedMotion, settleIfStalled, unlockPage } from "../lib/motion";
 import { CloseIcon } from "./icons";
 import { ScrollCue } from "./ScrollCue";
 import { ui } from "../data/copy";
@@ -25,42 +25,6 @@ const FOCUSABLE =
    the pair. Only the dialog on top of the stack answers. */
 const openModals: symbol[] = [];
 
-/* How many dialogs currently hold the page still, and the styles to put
-   back once the last of them closes. */
-let locks = 0;
-let unlocked: { htmlOverflow: string; bodyOverflow: string; bodyPad: string } | null = null;
-
-function lockPage() {
-  locks += 1;
-  if (locks > 1) return;
-
-  const html = document.documentElement;
-  const body = document.body;
-  unlocked = {
-    htmlOverflow: html.style.overflow,
-    bodyOverflow: body.style.overflow,
-    bodyPad: body.style.paddingRight,
-  };
-
-  /* Stop the page jumping sideways when the scrollbar disappears */
-  const barWidth = window.innerWidth - html.clientWidth;
-  html.style.overflow = "hidden";
-  body.style.overflow = "hidden";
-  if (barWidth > 0) body.style.paddingRight = `${barWidth}px`;
-}
-
-function unlockPage() {
-  locks = Math.max(0, locks - 1);
-  if (locks > 0 || !unlocked) return;
-
-  const html = document.documentElement;
-  const body = document.body;
-  html.style.overflow = unlocked.htmlOverflow;
-  body.style.overflow = unlocked.bodyOverflow;
-  body.style.paddingRight = unlocked.bodyPad;
-  unlocked = null;
-}
-
 /* Full-screen on mobile, centred panel on desktop.
    Closes on the X button, a click outside the panel, or Escape. */
 export function Modal({
@@ -71,9 +35,7 @@ export function Modal({
   children,
 }: ModalProps) {
   /* Read once — the animation branches on it in several places */
-  const [reduced] = useState(
-    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
+  const [reduced] = useState(prefersReducedMotion);
 
   /* Kept mounted through the closing animation */
   const [mounted, setMounted] = useState(open);

@@ -37,86 +37,87 @@ type Props = {
   /* Sample photos are placeholders — the real ones are set in content/*.json */
   src?: string;
   alt?: string;
-  label?: string;
   className?: string;
   /* Width this image occupies at each breakpoint, so the browser can
      choose a source. Defaults to the two-up card layout. */
   sizes?: string;
+  loading?: "lazy" | "eager";
 };
 
 export function PlaceholderPhoto({
   index,
   src,
   alt,
-  label,
   className = "",
   sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 48vw",
+  loading = "lazy",
 }: Props) {
   const p = palettes[index % palettes.length];
-  const [imageSrc, setImageSrc] = useState<string | undefined>(src);
+  const normalizedSrc = src || undefined;
+  const [imageSrc, setImageSrc] = useState<string | undefined>(normalizedSrc);
+  const [loaded, setLoaded] = useState(false);
   /* A tile reused for a different photo would otherwise keep showing the
      old one — and keep hiding a photo that failed once. */
-  const [lastSrc, setLastSrc] = useState(src);
-  if (src !== lastSrc) {
-    setLastSrc(src);
-    setImageSrc(src);
+  const [lastSrc, setLastSrc] = useState(normalizedSrc);
+  if (normalizedSrc !== lastSrc) {
+    setLastSrc(normalizedSrc);
+    setImageSrc(normalizedSrc);
+    setLoaded(false);
   }
 
   return (
     <div
       className={`relative overflow-hidden ${className}`}
-      style={{ background: `linear-gradient(145deg, ${p.from} 0%, ${p.to} 100%)` }}
+      style={loaded ? undefined : { background: `linear-gradient(145deg, ${p.from} 0%, ${p.to} 100%)` }}
       {...(!imageSrc
-        ? { role: "img", "aria-label": label ?? alt ?? `Wedding photo ${index + 1}` }
+        ? { role: "img", "aria-label": alt || `Wedding photo ${index + 1}` }
         : {})}
     >
       {/* Decorative rings + floral mark, rotated per tile so a grid of
-          fallbacks does not look like copies of one image. */}
-      <svg
-        viewBox="0 0 200 200"
-        className="absolute inset-0 size-full"
-        preserveAspectRatio="xMidYMid slice"
-        aria-hidden="true"
-      >
-        <g fill="none" stroke={p.ink} strokeOpacity="0.28" strokeWidth="1.5">
-          <circle cx={40 + (index % 3) * 20} cy="42" r="30" />
-          <circle cx="168" cy={150 - (index % 4) * 12} r="44" />
-        </g>
-        <g
-          transform={`translate(100 104) rotate(${(index % 4) * 12 - 18}) scale(1.7)`}
-          fill="none"
-          stroke={p.ink}
-          strokeOpacity="0.45"
-          strokeWidth="1.6"
-          strokeLinecap="round"
+          fallbacks does not look like copies of one image. Unmounted once the
+          opaque photograph has painted over it. */}
+      {!loaded && (
+        <svg
+          viewBox="0 0 200 200"
+          className="absolute inset-0 size-full"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
         >
-          <path d="M0 -14C7 -9 7 -1 0 4C-7 -1 -7 -9 0 -14Z" />
-          <path d="M0 4C0 12 0 16 0 20" />
-          <path d="M0 10C-5 8 -8 4 -9 0" />
-          <path d="M0 13C5 11 8 7 9 3" />
-        </g>
-      </svg>
+          <g fill="none" stroke={p.ink} strokeOpacity="0.28" strokeWidth="1.5">
+            <circle cx={40 + (index % 3) * 20} cy="42" r="30" />
+            <circle cx="168" cy={150 - (index % 4) * 12} r="44" />
+          </g>
+          <g
+            transform={`translate(100 104) rotate(${(index % 4) * 12 - 18}) scale(1.7)`}
+            fill="none"
+            stroke={p.ink}
+            strokeOpacity="0.45"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          >
+            <path d="M0 -14C7 -9 7 -1 0 4C-7 -1 -7 -9 0 -14Z" />
+            <path d="M0 4C0 12 0 16 0 20" />
+            <path d="M0 10C-5 8 -8 4 -9 0" />
+            <path d="M0 13C5 11 8 7 9 3" />
+          </g>
+        </svg>
+      )}
 
       {imageSrc && (
         <img
           src={imageSrc}
           srcSet={buildSrcSet(imageSrc)}
           sizes={sizes}
-          alt={alt ?? label ?? ""}
-          loading="lazy"
+          alt={alt ?? ""}
+          loading={loading}
           decoding="async"
-          onError={() => setImageSrc(undefined)}
+          onLoad={() => setLoaded(true)}
+          onError={() => {
+            setImageSrc(undefined);
+            setLoaded(false);
+          }}
           className="absolute inset-0 size-full object-cover"
         />
-      )}
-
-      {label && (
-        <span
-          className="absolute right-3 bottom-3 max-w-[calc(100%-1.5rem)] rounded-full bg-white/90 px-3 py-1 text-sm font-semibold tracking-wide break-words"
-          style={{ color: p.ink }}
-        >
-          {label}
-        </span>
       )}
     </div>
   );

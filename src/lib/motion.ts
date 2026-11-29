@@ -30,6 +30,46 @@ requestAnimationFrame(() => {
   tickerAlive = true;
 });
 
+export function prefersReducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/* How many overlays (dialogs or mobile menu) currently hold the page still,
+   and the styles to put back once the last of them closes. */
+let locks = 0;
+let unlocked: { htmlOverflow: string; bodyOverflow: string; bodyPad: string } | null = null;
+
+export function lockPage(): void {
+  locks += 1;
+  if (locks > 1) return;
+
+  const html = document.documentElement;
+  const body = document.body;
+  unlocked = {
+    htmlOverflow: html.style.overflow,
+    bodyOverflow: body.style.overflow,
+    bodyPad: body.style.paddingRight,
+  };
+
+  /* Stop the page jumping sideways when the scrollbar disappears */
+  const barWidth = window.innerWidth - html.clientWidth;
+  html.style.overflow = "hidden";
+  body.style.overflow = "hidden";
+  if (barWidth > 0) body.style.paddingRight = `${barWidth}px`;
+}
+
+export function unlockPage(): void {
+  locks = Math.max(0, locks - 1);
+  if (locks > 0 || !unlocked) return;
+
+  const html = document.documentElement;
+  const body = document.body;
+  html.style.overflow = unlocked.htmlOverflow;
+  body.style.overflow = unlocked.bodyOverflow;
+  body.style.paddingRight = unlocked.bodyPad;
+  unlocked = null;
+}
+
 /* Runs `forceEnd` after `delay` ms, but only if the browser never painted
    a frame. Returns the timeout id so callers can clear it on cleanup. */
 export function settleIfStalled(forceEnd: () => void, delay = 1500): number {

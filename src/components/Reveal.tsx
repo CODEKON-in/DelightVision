@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, type ElementType, type ReactNode } from "react";
 import gsap from "gsap";
-import { settleIfStalled } from "../lib/motion";
+import { prefersReducedMotion, settleIfStalled } from "../lib/motion";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -34,9 +34,7 @@ export function Reveal({
 
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || prefersReducedMotion()) return;
 
     let settle = 0;
 

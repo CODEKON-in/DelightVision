@@ -31,7 +31,7 @@ export function DecorationCard({ design, index, context }: Props) {
       >
         <PlaceholderPhoto
           index={index}
-          src={design.image || undefined}
+          src={design.image}
           alt={label}
           sizes="(min-width: 1024px) 24vw, (min-width: 640px) 30vw, 45vw"
           className="aspect-square w-full transition-transform duration-500 group-hover:scale-[1.04]"

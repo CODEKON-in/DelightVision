@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Price } from "./Price";
 import { Button } from "./Button";
 import { FullImageView } from "./FullImageView";
 import { Modal } from "./Modal";
@@ -71,9 +72,10 @@ function DetailBody({
       <div className="relative shrink-0">
         <PlaceholderPhoto
           index={index}
-          src={design.image || undefined}
+          src={design.image}
           alt={title}
           sizes="(min-width: 640px) 672px, 100vw"
+          loading="eager"
           className="aspect-4/3 w-full sm:aspect-16/10 [@media(max-height:500px)]:max-h-[38svh]"
         />
         {design.badge && (
@@ -123,11 +125,12 @@ function DetailBody({
             {title}
           </h2>
 
-          {/* The headline price: the first pricing line, stated as a fixed
-              amount. */}
+          {/* The headline price: the first pricing line — read as a
+              starting figure when the design has flowers or lighting
+              priced separately. */}
           {design.basePrice && (
             <p className="type-price mt-5 inline-block rounded-full border border-gold/40 bg-cream/60 px-5 py-2 text-lg text-ink">
-              {design.basePrice}
+              <Price value={design.basePrice} />
             </p>
           )}
         </div>

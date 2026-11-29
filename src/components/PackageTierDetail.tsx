@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Price } from "./Price";
 import { AnimatedIcon } from "./AnimatedIcon";
 import { Button } from "./Button";
 import { Modal } from "./Modal";
@@ -29,6 +30,7 @@ function DetailBody({ combo, tier, onClose }: PackageTier & { onClose: () => voi
           src={tier.image}
           alt={`${tier.name} — ${combo.name}`}
           sizes="(min-width: 640px) 672px, 100vw"
+          loading="eager"
           className="aspect-4/3 w-full sm:aspect-16/9 [@media(max-height:500px)]:max-h-[38svh]"
         />
         <span className="absolute top-4 left-4 rounded-full bg-charcoal px-4 py-2 type-caption text-base text-ivory-light shadow-soft">
@@ -53,7 +55,7 @@ function DetailBody({ combo, tier, onClose }: PackageTier & { onClose: () => voi
 
           {tier.price && (
             <p className="type-price mt-5 inline-block rounded-full border border-gold/40 bg-cream/60 px-5 py-2 text-lg text-ink">
-              {tier.price}
+              <Price value={tier.price} />
             </p>
           )}
         </div>

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
-import { settleIfStalled } from "../lib/motion";
+import { prefersReducedMotion, settleIfStalled } from "../lib/motion";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -18,15 +18,15 @@ export function Flourish({ onDark = true, className = "" }: Props) {
 
   useLayoutEffect(() => {
     const el = root.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || prefersReducedMotion()) return;
 
     let settle = 0;
 
     const ctx = gsap.context(() => {
       const strokes = gsap.utils.toArray<SVGPathElement>("[data-draw]");
-      strokes.forEach((p) => {
-        const len = p.getTotalLength();
+      const lengths = strokes.map((p) => p.getTotalLength());
+      strokes.forEach((p, i) => {
+        const len = lengths[i];
         gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
       });
 

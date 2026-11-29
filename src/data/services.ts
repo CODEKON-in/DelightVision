@@ -20,7 +20,7 @@ import { formatPrice } from "../utils/formatPrice";
 /* Service ids come from the content, so this is a plain string rather than
    a closed union: the four top-level services ("decoration", "food",
    "photography-videography", "tour-planning-organizing") and the individual
-   services inside them (e.g. "candid-photography"), which packages refer to
+   services inside them (e.g. "album-design"), which packages refer to
    in exactly the same way. */
 export type ServiceId = string;
 
@@ -155,6 +155,19 @@ const normalizeCategory = (category: ContentCategory): { id: CategoryId; label: 
 const slug = (text: string): string =>
   text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
+/* Every headline price on the site is a starting figure: what a wedding
+   actually costs depends on the guest count, the flowers, the hours and
+   what else is booked, and all of it is settled on a call. So one word is
+   put in front of every one of them, here rather than in each component,
+   and only once — a price the content already words that way, or a custom
+   quote, is left exactly as it is. */
+const asStarting = (price: string): string =>
+  !price || /^(starting|from|custom)/i.test(price) ? price : `Starting ${price}`;
+
+/* The one figure a card shows for a service priced as several lines: its
+   first line, which is its main rate. */
+const startingPrice = (lines: DesignPrice[]): string => asStarting(lines[0]?.price ?? "");
+
 const normalizeSubServices = (
   items: ContentSubService[] = [],
   parent: ContentService
@@ -170,7 +183,10 @@ const normalizeSubServices = (
         name,
         category: parent.category as CategoryId,
         description,
-        price: priceLines[0]?.price ?? "",
+        /* With more than one rate, the headline figure is the cheapest way
+           in rather than the price — "Starting ₹18,000", with every line
+           listed in the service's own details. */
+        price: startingPrice(priceLines),
         priceLines,
         image: item.image ?? "",
         detail: {
@@ -230,7 +246,10 @@ const normalizeDesigns = (items: ContentDecorationDesign[] = []): DecorationDesi
         title: getLocalizedText(item.title, "en"),
         badge: getLocalizedText(item.badge, "en"),
         pricing,
-        basePrice: pricing[0]?.price ?? "",
+        /* Same rule as a service's: with flowers and lighting priced
+           separately, the setup figure is where a design starts, not what
+           it costs. */
+        basePrice: startingPrice(pricing),
         description: getLocalizedText(item.description, "en"),
         customization: getLocalizedText(item.customization, "en"),
         details: normalizeDetails(item.details),
@@ -294,12 +313,12 @@ const normalizeComboPriceTiers = (
       const name = getLocalizedText(item.name, "en");
       const includes = knownServiceIds(
         (item.services as ServiceId[] | undefined) ?? (combo.services as ServiceId[]),
-        `Package "${combo.id}", tier "${getLocalizedText(item.name, "en")}",`
+        `Package "${combo.id}", tier "${name}",`
       );
       return {
         name,
         blurb: getLocalizedText(item.blurb, "en"),
-        price: getLocalizedText(item.price, "en"),
+        price: asStarting(getLocalizedText(item.price, "en")),
         about: getLocalizedText(item.about, "en"),
         includes,
         extras: (item.extras ?? []).map((extra) => getLocalizedText(extra, "en")).filter(Boolean),
@@ -323,7 +342,7 @@ export const services: Service[] = serviceCatalog.map((service: ContentService) 
   name: getLocalizedText(service.name, "en"),
   category: service.category as CategoryId,
   description: getLocalizedText(service.description, "en"),
-  price: formatPrice(service.pricing, "en"),
+  price: asStarting(formatPrice(service.pricing, "en")),
   image: service.image,
   detail: {
     badge: getLocalizedText(service.detail.badge, "en"),
@@ -394,7 +413,7 @@ export const combos: Combo[] = packageCatalog.map((combo: ContentPackage) => {
     name: getLocalizedText(combo.name, "en"),
     blurb: getLocalizedText(combo.blurb, "en"),
     includes: knownServiceIds(combo.services as ServiceId[], `Package "${combo.id}"`),
-    price: formatPrice(combo.pricing, "en"),
+    price: asStarting(formatPrice(combo.pricing, "en")),
     popular: combo.popular,
     image: combo.image,
     detail: {

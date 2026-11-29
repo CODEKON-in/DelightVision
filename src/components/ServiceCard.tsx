@@ -1,4 +1,5 @@
 import { createElement } from "react";
+import { Price } from "./Price";
 import { AnimatedIcon } from "./AnimatedIcon";
 import { Button } from "./Button";
 import { Card } from "./Card";
@@ -96,7 +97,7 @@ export function ServiceCard<T extends CardItem>({
               inside a package. */}
           {showPrice && service.price && (
             <p className="type-price text-xl leading-tight text-charcoal xs:text-2xl sm:text-3xl">
-              {service.price}
+              <Price value={service.price} />
             </p>
           )}
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Price } from "../components/Price";
 import { Button } from "../components/Button";
 import { ScrollCue } from "../components/ScrollCue";
 import { Reveal } from "../components/Reveal";
@@ -62,7 +63,6 @@ export function PackageDetailPage({ comboId, tierName }: Props) {
      Falls back to the combo's own top-level service list for a combo with
      no tiers at all. */
   const tierServices = tier?.includes ?? combo?.includes ?? [];
-  const tierExtras = tier?.extras ?? [];
   /* What the package throws in beyond its services — the tier's own list,
      or the combo's when it has no tiers. */
   const complimentaryItems = tier
@@ -155,7 +155,7 @@ export function PackageDetailPage({ comboId, tierName }: Props) {
                         {/* shrink-0 so a long blurb never pushes the price
                             onto a second line — the number is the point. */}
                         <p className="type-price shrink-0 text-xl leading-none text-charcoal sm:text-2xl">
-                          {t.price}
+                          <Price value={t.price} />
                         </p>
                       </button>
                     </li>
@@ -192,11 +192,10 @@ export function PackageDetailPage({ comboId, tierName }: Props) {
                   remounts this list — otherwise React just swaps the row
                   content in place and the reveal, which only plays once on
                   mount, would never be seen again after the first tier.
-                  Suffixed ("-services") because the extras list right below
-                  is also keyed on the tier's name — two siblings sharing one
-                  key confuses React's reconciliation between renders where
-                  extras appear or disappear, which was duplicating this
-                  list rather than replacing it. */}
+                  Suffixed ("-services") because the complimentary list
+                  below is also keyed on the tier's name — two siblings
+                  sharing one key confuses React's reconciliation and was
+                  duplicating this list rather than replacing it. */}
               <Reveal
                 key={`${tier?.name}-services`}
                 as="ul"
@@ -218,49 +217,32 @@ export function PackageDetailPage({ comboId, tierName }: Props) {
                 ))}
               </Reveal>
 
-              {tierExtras.length > 0 && (
-                <Reveal
-                  key={`${tier?.name}-extras`}
-                  as="ul"
-                  immediate
-                  delay={0.2}
-                  className="mt-3 flex max-w-2xl flex-wrap gap-1.5"
-                >
-                  {tierExtras.map((label) => (
-                    <li
-                      key={label}
-                      className="rounded-full bg-gold/15 px-3 py-1 text-base font-semibold text-gold-deep"
-                    >
-                      {label}
-                    </li>
-                  ))}
+              {/* What this level throws in beyond those services — a pen
+                  drive, a suitcase. Part of this block rather than a
+                  section of its own, because it is the rest of what the
+                  level includes, and each tier carries its own list in the
+                  content, so switching level changes what is listed. */}
+              {complimentaryItems.length > 0 && (
+                <Reveal key={`${tier?.name}-complimentary`} immediate delay={0.15} className="mt-6">
+                  <h3 className="label-gold text-gold-deep">{ui.complimentaryItems}</h3>
+                  <ul className="mt-3 flex max-w-2xl flex-col gap-3">
+                    {complimentaryItems.map((item) => (
+                      <li key={item.label} className="flex gap-3">
+                        <AnimatedIcon immediate delay={0.1} className="mt-1 shrink-0">
+                          <CheckIcon className="size-5 text-gold-deep" />
+                        </AnimatedIcon>
+                        <div>
+                          <p className="text-base font-semibold text-ink">{item.label}</p>
+                          {item.description && (
+                            <p className="mt-0.5 text-base text-muted">{item.description}</p>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
                 </Reveal>
               )}
-            </Reveal>
-          )}
 
-          {/* What comes with the package beyond the services — a pen drive,
-              a suitcase. Straight from the content, in the same check-list
-              style the service dialogs use for what's included, and left out
-              entirely when the package throws in nothing. */}
-          {complimentaryItems.length > 0 && (
-            <Reveal key={`${tier?.name}-complimentary`} immediate className="mt-8 sm:mt-10">
-              <h2 className="label-gold text-gold-deep">{ui.complimentaryItems}</h2>
-              <ul className="mt-4 flex max-w-2xl flex-col gap-3">
-                {complimentaryItems.map((item) => (
-                  <li key={item.label} className="flex gap-3">
-                    <AnimatedIcon immediate delay={0.1} className="mt-1 shrink-0">
-                      <CheckIcon className="size-5 text-gold-deep" />
-                    </AnimatedIcon>
-                    <div>
-                      <p className="text-base font-semibold text-ink">{item.label}</p>
-                      {item.description && (
-                        <p className="mt-0.5 text-base text-muted">{item.description}</p>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
             </Reveal>
           )}
 

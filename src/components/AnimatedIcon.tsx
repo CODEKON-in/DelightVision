@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import gsap from "gsap";
-import { settleIfStalled } from "../lib/motion";
+import { prefersReducedMotion, settleIfStalled } from "../lib/motion";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -22,8 +22,7 @@ export function AnimatedIcon({ children, className = "", delay = 0, immediate = 
 
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || prefersReducedMotion()) return;
 
     let settle = 0;
 
@@ -37,12 +36,31 @@ export function AnimatedIcon({ children, className = "", delay = 0, immediate = 
       if (geometry.length === 0) return;
 
       /* Split by how each shape is painted — a stroke can be drawn on,
-         a fill can only be scaled in. */
+         a fill can only be scaled in. All geometry reads (stroke check and
+         getTotalLength) are batched before any gsap.set style writes to
+         avoid interleaved read/write layout thrashing. */
+      const svgStroke = svg.getAttribute("stroke");
+      const svgFill = svg.getAttribute("fill");
       const stroked: SVGGeometryElement[] = [];
+      const strokeLengths: number[] = [];
       const filled: SVGGeometryElement[] = [];
+
       geometry.forEach((node) => {
-        const stroke = getComputedStyle(node).stroke;
-        (stroke && stroke !== "none" ? stroked : filled).push(node);
+        const nodeStroke = node.getAttribute("stroke");
+        const hasStroke = nodeStroke
+          ? nodeStroke !== "none"
+          : svgStroke
+            ? svgStroke !== "none"
+            : svgFill && svgFill !== "none"
+              ? false
+              : getComputedStyle(node).stroke !== "none";
+
+        if (hasStroke) {
+          stroked.push(node);
+          strokeLengths.push(typeof node.getTotalLength === "function" ? node.getTotalLength() : 0);
+        } else {
+          filled.push(node);
+        }
       });
 
       const tl = gsap.timeline({
@@ -59,8 +77,8 @@ export function AnimatedIcon({ children, className = "", delay = 0, immediate = 
       });
 
       if (stroked.length) {
-        stroked.forEach((node) => {
-          const len = typeof node.getTotalLength === "function" ? node.getTotalLength() : 0;
+        stroked.forEach((node, i) => {
+          const len = strokeLengths[i];
           if (len > 0) gsap.set(node, { strokeDasharray: len, strokeDashoffset: len });
         });
         tl.to(

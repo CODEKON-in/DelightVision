@@ -31,6 +31,7 @@ export function Header() {
             alt={business.name}
             width={1282}
             height={811}
+            decoding="async"
             className="h-10 w-auto sm:h-12"
           />
         </a>

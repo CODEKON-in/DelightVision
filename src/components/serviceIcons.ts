@@ -24,11 +24,10 @@ export const serviceIcons: Partial<Record<string, IconComponent>> = {
   /* The individual services inside Photography & Videography. Ids from the
      content, like the four above; anything the map does not know falls back
      to the neutral mark. */
-  "candid-photography": PhotographyIcon,
-  "traditional-photography": PhotographyIcon,
+  photography: PhotographyIcon,
   "pre-wedding-photography": PhotographyIcon,
-  "cinematic-videography": VideographyIcon,
-  "traditional-videography": VideographyIcon,
+  videography: VideographyIcon,
+  "drone-photography-videography": VideographyIcon,
   "album-design": AlbumIcon,
   "video-editing": EditingIcon,
   "photo-editing": PhotoEditingIcon,

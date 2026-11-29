@@ -29,8 +29,10 @@ export function ScrollCue({ scroller, className = "" }: Props) {
     if (!target) return;
 
     const listener: EventTarget = el ?? window;
+    let rafId = 0;
 
     const update = () => {
+      rafId = 0;
       const scrolled = el ? el.scrollTop : window.scrollY;
       const remaining = target.scrollHeight - target.clientHeight - scrolled;
       /* One screenful — of the page, or of the dialog's panel — so the cue
@@ -39,19 +41,26 @@ export function ScrollCue({ scroller, className = "" }: Props) {
       setShow(remaining > WORTH_SHOWING && scrolled < firstScreen);
     };
 
+    const scheduleUpdate = () => {
+      if (rafId === 0) {
+        rafId = requestAnimationFrame(update);
+      }
+    };
+
     update();
-    listener.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    listener.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
 
     /* Content that arrives or images that load change the height, and a
        dialog's body is measured before its photo has loaded. */
-    const observer = new ResizeObserver(update);
+    const observer = new ResizeObserver(scheduleUpdate);
     observer.observe(target);
     if (target.firstElementChild) observer.observe(target.firstElementChild);
 
     return () => {
-      listener.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      if (rafId !== 0) cancelAnimationFrame(rafId);
+      listener.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
       observer.disconnect();
     };
   }, [scroller]);

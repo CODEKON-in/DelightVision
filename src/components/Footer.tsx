@@ -33,9 +33,9 @@ export function Footer() {
               15.1em wide, so dividing the width inside the page gutters by
               15.5 keeps it on one line down to a 320px screen. */}
           <div className="flex flex-col items-end">
-            <h1 className="shimmer-text type-brand-name mx-[-0.75em] mt-[calc(0.75rem-0.5em)] mb-[-0.5em] px-[0.75em] py-[0.5em] text-[clamp(1rem,calc((100vw_-_3rem)/15.5),2.5rem)] leading-[1.2] whitespace-nowrap [word-spacing:0.8em] sm:mt-[calc(1rem-0.5em)] sm:text-[clamp(2.25rem,6vw,2.875rem)]">
+            <p className="shimmer-text type-brand-name mx-[-0.75em] mt-[calc(0.75rem-0.5em)] mb-[-0.5em] px-[0.75em] py-[0.5em] text-[clamp(1rem,calc((100vw_-_3rem)/15.5),2.5rem)] leading-[1.2] whitespace-nowrap [word-spacing:0.8em] sm:mt-[calc(1rem-0.5em)] sm:text-[clamp(2.25rem,6vw,2.875rem)]">
               {business.name}
-            </h1>
+            </p>
             <p className="mt-4 type-slogan text-xl text-gold-soft">
               {business.tagline}
             </p>

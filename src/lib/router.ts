@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { prefersReducedMotion } from "./motion";
 
 /* The whole router.
 
@@ -156,7 +157,7 @@ export function useRoutePath(): string {
 /* Smooth unless the visitor has asked for less motion. Read per call rather
    than once, so a changed setting takes effect straight away. */
 function behavior(): ScrollBehavior {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  return prefersReducedMotion() ? "auto" : "smooth";
 }
 
 /* Glides to the element a hash names, and says whether it found one.

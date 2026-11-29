@@ -12,7 +12,7 @@
     },
     "pricing": {
       "type": "starting",
-      "amount": 3500,
+      "amount": 25000,
       "currency": "INR",
       "unit": "service"
     },
@@ -204,7 +204,7 @@
           "en": "Outdoor Floral Mandap",
           "ta": ""
         },
-        "image": "/images/decorations/outdoor-floral-mandap-3.jpg",
+        "image": "/images/decorations/pillar-mandap.jpg",
         "badge": {
           "en": "New",
           "ta": ""
@@ -617,7 +617,7 @@
     },
     "pricing": {
       "type": "starting",
-      "amount": 25000,
+      "amount": 20000,
       "currency": "INR",
       "unit": "service"
     },
@@ -725,86 +725,128 @@
     },
     "subServices": [
       {
-        "id": "candid-photography",
+        "id": "photography",
         "name": {
-          "en": "Candid Photography",
+          "en": "Photography",
           "ta": ""
         },
         "description": {
-          "en": "Natural moments captured through the day, with the emphasis on real expressions and the small things that happen between the rituals.",
+          "en": "Traditional and candid photography in one: the ceremonies, the posed family portraits every family wants framed, and the natural moments and real expressions that happen between the rituals.",
           "ta": ""
         },
         "image": "/images/services/candid-photography.jpg",
         "pricing": [
           {
             "label": {
-              "en": "Full Day",
+              "en": "Traditional Photography – Full Day",
+              "ta": ""
+            },
+            "price": 18000
+          },
+          {
+            "label": {
+              "en": "Candid Photography – Full Day",
               "ta": ""
             },
             "price": 25000
           }
-        ]
-      },
-      {
-        "id": "traditional-photography",
-        "name": {
-          "en": "Traditional Photography",
-          "ta": ""
-        },
-        "description": {
-          "en": "Classic coverage of the ceremonies, the posed family portraits and the moments every family wants framed.",
-          "ta": ""
-        },
-        "image": "/images/services/traditional-photography.jpg",
-        "pricing": [
+        ],
+        "includes": [
           {
-            "label": {
-              "en": "Full Day",
-              "ta": ""
-            },
-            "price": 18000
+            "en": "Traditional coverage of every ceremony",
+            "ta": ""
+          },
+          {
+            "en": "Posed family and group portraits",
+            "ta": ""
+          },
+          {
+            "en": "Candid coverage of natural moments through the day",
+            "ta": ""
           }
         ]
       },
       {
-        "id": "cinematic-videography",
+        "id": "videography",
         "name": {
-          "en": "Cinematic Videography",
+          "en": "Videography",
           "ta": ""
         },
         "description": {
-          "en": "A wedding film shot and cut like a short film, with stabilised camera work and a highlight reel of the day.",
+          "en": "Traditional and cinematic videography in one: complete coverage of the ceremonies with clear audio of the vows and speeches, and a wedding film shot like a short film with stabilised camera work and a highlight reel.",
           "ta": ""
         },
         "image": "/images/services/cinematic-videography.jpg",
         "pricing": [
           {
             "label": {
-              "en": "Full Day",
+              "en": "Traditional Videography – Full Day",
+              "ta": ""
+            },
+            "price": 20000
+          },
+          {
+            "label": {
+              "en": "Cinematic Videography – Full Day",
               "ta": ""
             },
             "price": 30000
           }
+        ],
+        "includes": [
+          {
+            "en": "Full video coverage of the ceremonies",
+            "ta": ""
+          },
+          {
+            "en": "Clear audio of the vows and speeches",
+            "ta": ""
+          },
+          {
+            "en": "Cinematic film with a highlight reel",
+            "ta": ""
+          }
         ]
       },
       {
-        "id": "traditional-videography",
+        "id": "drone-photography-videography",
         "name": {
-          "en": "Traditional Videography",
+          "en": "Drone Photography & Videography",
           "ta": ""
         },
         "description": {
-          "en": "Complete video coverage of the ceremonies and celebrations, recorded in full with clear audio of the vows and speeches.",
+          "en": "Aerial photographs and video of the venue, the procession and the ceremony from above, flown by a licensed pilot alongside the ground crew.",
           "ta": ""
         },
-        "image": "/images/services/traditional-videography.jpg",
+        "image": "https://images.unsplash.com/photo-1657394399009-6da68d48cf7a?auto=format&fit=crop&w=800&q=80",
         "pricing": [
           {
             "label": {
               "en": "Full Day",
               "ta": ""
             },
-            "price": 20000
+            "price": 12000
+          },
+          {
+            "label": {
+              "en": "Half Day",
+              "ta": ""
+            },
+            "price": 7000
+          }
+        ],
+        "includes": [
+          {
+            "en": "Aerial coverage of the venue and entrance",
+            "ta": ""
+          },
+          {
+            "en": "Overhead shots of the procession and ceremony",
+            "ta": ""
+          },
+          {
+            "en": "Aerial clips cut into the wedding film",
+            "ta": ""
           }
         ]
       },
@@ -867,7 +909,16 @@
           "en": "Colour correction and natural retouching of the photographs, finished photo by photo rather than with one filter.",
           "ta": ""
         },
-        "image": "/images/services/photo-editing.jpg"
+        "image": "/images/services/photo-editing.jpg",
+        "pricing": [
+          {
+            "label": {
+              "en": "Per Event",
+              "ta": ""
+            },
+            "price": 10000
+          }
+        ]
       },
       {
         "id": "video-editing",
@@ -1132,6 +1183,15 @@
             "en": "Fresh cooking at the venue on the day",
             "ta": ""
           }
+        ],
+        "pricing": [
+          {
+            "label": {
+              "en": "For the team",
+              "ta": ""
+            },
+            "price": 20000
+          }
         ]
       },
       {
@@ -1157,6 +1217,16 @@
           {
             "en": "Refills until guests are done",
             "ta": ""
+          }
+        ],
+        "pricing": [
+          {
+            "label": {
+              "en": "Per head",
+              "ta": ""
+            },
+            "price": 25,
+            "unit": "head"
           }
         ]
       },
@@ -1187,6 +1257,15 @@
           {
             "en": "Serving vessels and spoons",
             "ta": ""
+          }
+        ],
+        "pricing": [
+          {
+            "label": {
+              "en": "For the setup",
+              "ta": ""
+            },
+            "price": 15000
           }
         ]
       }

@@ -34,8 +34,14 @@ export function FullImageView({ open, src, alt, onClose }: Props) {
 
     /* Captured on the document, and stopped here: the dialog underneath
        closes on Escape too, and without this one keypress would shut both
-       and drop the visitor back to the grid. */
+       and drop the visitor back to the grid. Tab is trapped on the single
+       close button so focus cannot escape into the underlying dialog. */
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Tab") {
+        event.preventDefault();
+        closeRef.current?.focus();
+        return;
+      }
       if (event.key !== "Escape") return;
       event.stopPropagation();
       onClose();

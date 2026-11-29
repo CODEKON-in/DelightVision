@@ -56,7 +56,15 @@ export function Button(props: LinkProps | ActionProps) {
     ...rest
   } = props;
 
-  const cls = [base, sizes[size], variants[variant], fullWidth ? "w-full" : "", className].join(" ");
+  /* Only the big calls to action catch the light: the hero's two buttons,
+     the ones under the phone number and the pair at the foot of a dialog.
+     A sheen on every button on the page would be a fairground. */
+  const sheen =
+    size === "lg" && variant !== "secondary"
+      ? `relative sheen-pass${variant === "onDark" ? " sheen-gold" : ""}`
+      : "";
+
+  const cls = [base, sizes[size], variants[variant], sheen, fullWidth ? "w-full" : "", className].join(" ");
   const inner = (
     <>
       {icon}

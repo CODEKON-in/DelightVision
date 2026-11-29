@@ -1,11 +1,9 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { pauseWhileOffscreen, settleIfStalled } from "../lib/motion";
+import { pauseWhileOffscreen, prefersReducedMotion, settleIfStalled } from "../lib/motion";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ------------------------------------------------------------------
    Gold corner brackets that draw themselves onto a card. Used to crown
@@ -18,13 +16,14 @@ export function CornerOrnaments() {
 
   useLayoutEffect(() => {
     const el = root.current;
-    if (!el || reduced()) return;
+    if (!el || prefersReducedMotion()) return;
 
     let settle = 0;
     const ctx = gsap.context(() => {
       const strokes = gsap.utils.toArray<SVGPathElement>("path");
-      strokes.forEach((p) => {
-        const len = p.getTotalLength();
+      const lengths = strokes.map((p) => p.getTotalLength());
+      strokes.forEach((p, i) => {
+        const len = lengths[i];
         gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
       });
 
@@ -107,7 +106,7 @@ export function GoldMotes({ className = "" }: { className?: string }) {
 
   useLayoutEffect(() => {
     const el = root.current;
-    if (!el || reduced()) return;
+    if (!el || prefersReducedMotion()) return;
 
     let unobserve = () => {};
     const ctx = gsap.context(() => {

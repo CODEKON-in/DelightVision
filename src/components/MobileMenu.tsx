@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import gsap from "gsap";
-import { settleIfStalled } from "../lib/motion";
+import { lockPage, prefersReducedMotion, settleIfStalled, unlockPage } from "../lib/motion";
 import { Button } from "./Button";
 import { CloseIcon, PhoneIcon, WhatsAppIcon } from "./icons";
 import { ui } from "../data/copy";
@@ -20,7 +20,7 @@ type Props = {
    away at most from anywhere on the page. */
 export function MobileMenu({ open, onClose, links }: Props) {
   const whatsappHref = whatsappHrefFor(business.whatsappMessage);
-  const [reduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [reduced] = useState(prefersReducedMotion);
   const [mounted, setMounted] = useState(open);
   const sheetRef = useRef<HTMLDivElement>(null);
   const scrimRef = useRef<HTMLDivElement>(null);
@@ -32,12 +32,8 @@ export function MobileMenu({ open, onClose, links }: Props) {
   /* Hold the page still behind the panel */
   useEffect(() => {
     if (!visible) return;
-    const body = document.body;
-    const prev = body.style.overflow;
-    body.style.overflow = "hidden";
-    return () => {
-      body.style.overflow = prev;
-    };
+    lockPage();
+    return unlockPage;
   }, [visible]);
 
   useEffect(() => {

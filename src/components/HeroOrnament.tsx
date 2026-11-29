@@ -1,15 +1,12 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { pauseWhileOffscreen, settleIfStalled } from "../lib/motion";
+import { pauseWhileOffscreen, prefersReducedMotion, settleIfStalled } from "../lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
 /* One petal of the rosette, drawn from its centre outwards */
 const PETAL = "M0 0C9 -11 9 -27 0 -36C-9 -27 -9 -11 0 0Z";
-
-const prefersReducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* Small floral rosette. Rendered inline above the headline rather than in
    the background, so its gold strokes never cross the text. */
@@ -101,8 +98,9 @@ export function HeroOrnament() {
 
     const ctx = gsap.context(() => {
       const strokes = gsap.utils.toArray<SVGPathElement>("[data-draw]");
-      strokes.forEach((p) => {
-        const len = p.getTotalLength();
+      const lengths = strokes.map((p) => p.getTotalLength());
+      strokes.forEach((p, i) => {
+        const len = lengths[i];
         gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
       });
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Price } from "../components/Price";
 import { AnimatedIcon } from "../components/AnimatedIcon";
 import { Button } from "../components/Button";
 import { FullImageView } from "../components/FullImageView";
@@ -26,6 +27,7 @@ function DetailBody({ combo }: { combo: Combo }) {
           src={combo.image}
           alt={combo.name}
           sizes="(min-width: 640px) 672px, 100vw"
+          loading="eager"
           className="aspect-4/3 w-full sm:aspect-16/9 [@media(max-height:500px)]:max-h-[38svh]"
         />
         <span className="absolute top-4 left-4 rounded-full bg-charcoal px-4 py-2 type-caption text-base text-ivory-light shadow-soft">
@@ -68,7 +70,7 @@ function DetailBody({ combo }: { combo: Combo }) {
 
           <p className="type-price mt-5 inline-block rounded-full border border-gold/40 bg-cream/60 px-5 py-2 text-lg text-ink">
             {/* Sample price — set in content/*.json */}
-            {combo.price}
+            <Price value={combo.price} />
           </p>
         </div>
 
@@ -96,7 +98,7 @@ function DetailBody({ combo }: { combo: Combo }) {
                   {/* shrink-0 so a long blurb never squeezes the price onto
                       two lines — the number is the point. */}
                   <p className="type-price shrink-0 text-xl leading-none text-charcoal sm:text-2xl">
-                    {tier.price}
+                    <Price value={tier.price} />
                   </p>
                 </li>
               ))}

@@ -101,7 +101,7 @@ export function Hero() {
         <div className="mt-7">
           <a
             href={telHref}
-            className="type-price mt-1 inline-flex min-h-14 items-center px-4 text-[clamp(1.5rem,7vw,2.25rem)] text-gold-soft underline decoration-gold decoration-2 underline-offset-8"
+            className="type-price text-glow-gold mt-1 inline-flex min-h-14 items-center px-4 text-[clamp(1.5rem,7vw,2.25rem)] text-gold-soft underline decoration-gold decoration-2 underline-offset-8"
           >
             {business.phoneDisplay}
           </a>

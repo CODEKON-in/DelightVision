@@ -9,7 +9,7 @@
    and champagne gold used only in small doses in between.
 
    Tailwind v4 defines theme tokens in CSS (this @theme block) rather than
-   in tailwind.config.js. Every token below is a normal utility, e.g.f
+   in tailwind.config.js. Every token below is a normal utility, e.g.
    bg-obsidian / text-gold-deep / border-cream-dark / font-display.
 
    Colours come in pairs: *-deep tones are for text on the light canvas,
@@ -325,14 +325,98 @@
 
 /* A hairline of gold where a dark section meets the light page. The only
    full-width gold on the site, and it is one pixel of it. */
-.gold-rule {
-  background-image: linear-gradient(
-    to right,
-    transparent,
-    rgb(184 148 79 / 0.55),
-    transparent
-  );
+/* ------------------------------------------------------------------
+   Gold accents that move
+   ------------------------------------------------------------------
+   Used sparingly and only where something is worth looking at: the phone
+   number in the hero, the main call buttons, the "Most Popular" ribbon
+   and the hairline rules. Anything more and the gold stops reading as a
+   signature. Each one is a transform or an opacity, so nothing reflows,
+   and all of them stop under prefers-reduced-motion. */
+
+/* The hero's phone number, breathing a soft champagne halo. */
+.text-glow-gold {
+  animation: dv-text-glow 3.2s ease-in-out infinite alternate;
 }
+
+@keyframes dv-text-glow {
+  from {
+    text-shadow: 0 0 6px rgb(216 197 157 / 0.2);
+  }
+  to {
+    text-shadow:
+      0 0 14px rgb(216 197 157 / 0.5),
+      0 0 30px rgb(184 148 79 / 0.35);
+  }
+}
+
+/* A band of light crossing a filled pill — the main call buttons and the
+   "Most Popular" ribbon. `--sheen` is the colour of that band: white on a
+   dark fill, gold on a light one, so it shows on both. */
+/* No `position` here on purpose: the elements that use this are already
+   positioned by their own classes, and setting it would have moved the
+   "Most Popular" ribbon out of place. */
+.sheen-pass {
+  --sheen: rgb(255 255 255 / 0.22);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sheen-pass::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: -60%;
+  width: 36%;
+  pointer-events: none;
+  background-image: linear-gradient(to right, transparent, var(--sheen), transparent);
+  transform: skewX(-18deg) translateX(0);
+  animation: dv-sheen 6.5s ease-in-out 1s infinite;
+}
+
+/* For a light fill, where a white band would be invisible. */
+.sheen-gold {
+  --sheen: rgb(184 148 79 / 0.45);
+}
+
+/* A glint travelling along a hairline rule. The rule itself is the first
+   gradient; the glint is a second, wider layer sliding over it. */
+.gold-rule {
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 42%,
+      rgb(216 197 157 / 0.85) 50%,
+      transparent 58%
+    ),
+    linear-gradient(to right, transparent, rgb(184 148 79 / 0.55), transparent);
+  background-size:
+    220% 100%,
+    100% 100%;
+  background-position:
+    100% 0,
+    0 0;
+  background-repeat: no-repeat;
+  animation: dv-rule-glint 9s linear infinite;
+}
+
+@keyframes dv-rule-glint {
+  to {
+    background-position:
+      -120% 0,
+      0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-glow-gold,
+  .sheen-pass::after,
+  .gold-rule {
+    animation: none;
+  }
+}
+
 
 /* Slow gold sweep across the hero headline. The plain colour is set first
    so the text is still readable if background-clip:text is unsupported. */
@@ -371,6 +455,91 @@
 @media (prefers-reduced-motion: reduce) {
   .shimmer-text {
     animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Prices
+   ------------------------------------------------------------------
+   Gold, bold, with a bright streak travelling across the number and a
+   halo that breathes behind it.
+
+   Two animations run together: the gradient slides so a narrow highlight
+   crosses the glyphs like light moving over metal, and the halo swells and
+   fades on a slower beat, so the price is never quite still.
+
+   The body of the gradient stays in the golds that hold up as text on the
+   light canvas — deep champagne (5.2:1 on ivory) into #a07c30 (3.6:1,
+   which the bold price clears as large text). Only the thin streak itself
+   goes lighter, and it is never over more than a letter or two at a time,
+   so the number stays readable while it passes. */
+.price-gold {
+  /* A real 700, loaded in main.tsx — the rest of the site stops at 600, so
+     without that import the browser would fake this one and the number
+     would smear. */
+  font-weight: 700;
+  color: var(--color-gold-deep);
+  text-shadow:
+    0 0 4px rgb(184 148 79 / 0.4),
+    0 0 16px rgb(184 148 79 / 0.45);
+  animation: dv-price-glow 2.6s ease-in-out infinite alternate;
+}
+
+/* "Starting", set small: the number is what a visitor is looking for. */
+.price-gold-lead {
+  font-size: 0.6em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .price-gold {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-gold-deep) 0%,
+      var(--color-gold-deep) 38%,
+      #a07c30 46%,
+      #d9c089 50%,
+      #a07c30 54%,
+      var(--color-gold-deep) 62%,
+      var(--color-gold-deep) 100%
+    );
+    background-size: 250% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation:
+      dv-price-sweep 3.4s linear infinite,
+      dv-price-glow 2.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes dv-price-sweep {
+  to {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes dv-price-glow {
+  from {
+    text-shadow:
+      0 0 3px rgb(184 148 79 / 0.3),
+      0 0 12px rgb(184 148 79 / 0.3);
+  }
+  to {
+    text-shadow:
+      0 0 6px rgb(184 148 79 / 0.6),
+      0 0 26px rgb(184 148 79 / 0.8);
+  }
+}
+
+/* Still and plainly readable for anyone who has asked for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .price-gold {
+    animation: none;
+    text-shadow: 0 0 10px rgb(184 148 79 / 0.35);
   }
 }
 
@@ -443,6 +612,14 @@
    is set first, so the title is readable if background-clip is missing. */
 @supports (background-clip: text) or (-webkit-background-clip: text) {
   .title-sheen {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-charcoal) 0%,
+      var(--color-charcoal) 42%,
+      var(--color-gold-deep) 50%,
+      var(--color-charcoal) 58%,
+      var(--color-charcoal) 100%
+    );
     background-size: 260% 100%;
     /* Only 0%-100% keeps a 260%-wide image over the element; anything
        outside that leaves the text with no background to clip to, which
@@ -452,17 +629,6 @@
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-  }
-
-  .title-sheen-light {
-    background-image: linear-gradient(
-      100deg,
-      var(--color-charcoal) 0%,
-      var(--color-charcoal) 42%,
-      var(--color-gold-deep) 50%,
-      var(--color-charcoal) 58%,
-      var(--color-charcoal) 100%
-    );
   }
 }
 

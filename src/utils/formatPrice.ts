@@ -1,10 +1,6 @@
-export type PriceInfo = {
-  type?: string;
-  amount?: number | string;
-  currency?: string;
-  unit?: string;
-  label?: string | Record<string, string>;
-};
+import { getLocalizedText, type Language, type PriceInfo } from "../content";
+
+export type { PriceInfo };
 
 const englishUnitMap: Record<string, string> = {
   service: "service",
@@ -13,6 +9,8 @@ const englishUnitMap: Record<string, string> = {
   hour: "hour",
   event: "event",
 };
+
+const inrFormatter = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
 
 /* Amounts come from the content, so one can arrive as text ("25,000") or
    be missing altogether. Anything that is not a real number returns null
@@ -25,19 +23,13 @@ function toNumber(amount: number | string | undefined): number | null {
 }
 
 function formatAmount(amount: number): string {
-  return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(amount);
+  return inrFormatter.format(amount);
 }
 
-function getText(value: string | Record<string, string> | undefined, language: "en" | "ta" = "en"): string {
-  if (!value) return "";
-  if (typeof value === "string") return value;
-  return value[language] || value.en || Object.values(value)[0] || "";
-}
-
-export function formatPrice(pricing?: PriceInfo, language: "en" | "ta" = "en"): string {
+export function formatPrice(pricing?: PriceInfo, language: Language = "en"): string {
   if (!pricing) return "";
 
-  const label = getText(pricing.label, language);
+  const label = getLocalizedText(pricing.label, language);
   if (label) return label;
 
   const type = (pricing.type ?? "fixed").toLowerCase();

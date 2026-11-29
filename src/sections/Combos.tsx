@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Price } from "../components/Price";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
 import { PlaceholderPhoto } from "../components/PlaceholderPhoto";
@@ -109,7 +111,7 @@ function ComboCard({
               className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-obsidian/60 to-transparent"
               aria-hidden="true"
             />
-            <span className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-gold px-4 py-1.5 type-caption text-base whitespace-nowrap text-obsidian shadow-soft">
+            <span className="sheen-pass absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-gold px-4 py-1.5 type-caption text-base whitespace-nowrap text-obsidian shadow-soft">
               {ui.mostPopular}
             </span>
           </>
@@ -156,8 +158,11 @@ function ComboCard({
 
         <div className="mt-auto border-t border-cream-dark pt-4">
           {/* Sample price — set in content/packages.json */}
-          <p className="type-price text-3xl text-charcoal">
-            {selectedTier ? selectedTier.price : combo.price}
+          <p className="type-price text-3xl">
+            <Price
+              value={selectedTier ? selectedTier.price : combo.price}
+              className="price-gold"
+            />
           </p>
 
           <div className="mt-4 flex flex-col gap-2.5">
@@ -193,6 +198,13 @@ export function Combos() {
      the first combo that carries any is used to build the switcher. */
   const tierNames = combos.find((c) => c.priceTiers.length > 0)?.priceTiers.map((t) => t.name) ?? [];
   const [selectedTierName, setSelectedTierName] = useState(tierNames[0] ?? "");
+
+  /* Switching tiers changes the number of service chips on each card, which
+     can alter the section height on narrow screens and shift the Contact
+     section's scroll triggers below. */
+  useLayoutEffect(() => {
+    ScrollTrigger.refresh();
+  }, [selectedTierName]);
 
   return (
     <section
