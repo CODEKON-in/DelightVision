@@ -150,6 +150,16 @@
         "complimentaryItems": [
           {
             "label": {
+              "en": "Premium Pen Drive",
+              "ta": ""
+            },
+            "description": {
+              "en": "Your photographs and films delivered on a premium pen drive, in a presentation box.",
+              "ta": ""
+            }
+          },
+          {
+            "label": {
               "en": "Album Storage Box",
               "ta": ""
             },
@@ -157,6 +167,16 @@
               "en": "A protective box for the printed album.",
               "ta": ""
             }
+          }
+        ],
+        "extras": [
+          {
+            "en": "Tour Photography",
+            "ta": ""
+          },
+          {
+            "en": "Tour Organizing",
+            "ta": ""
           }
         ]
       },
@@ -190,6 +210,26 @@
         "complimentaryItems": [
           {
             "label": {
+              "en": "Premium Pen Drive",
+              "ta": ""
+            },
+            "description": {
+              "en": "Your photographs and films delivered on a premium pen drive, in a presentation box.",
+              "ta": ""
+            }
+          },
+          {
+            "label": {
+              "en": "Album Storage Box",
+              "ta": ""
+            },
+            "description": {
+              "en": "A protective box for the printed album.",
+              "ta": ""
+            }
+          },
+          {
+            "label": {
               "en": "Travel Suitcase",
               "ta": ""
             },
@@ -197,6 +237,16 @@
               "en": "A branded travel suitcase, included with the package.",
               "ta": ""
             }
+          }
+        ],
+        "extras": [
+          {
+            "en": "Tour Photography",
+            "ta": ""
+          },
+          {
+            "en": "Tour Organizing",
+            "ta": ""
           }
         ]
       }
@@ -300,8 +350,8 @@
           "ta": ""
         },
         "services": [
-          "photography",
-          "videography",
+          "traditional-photography",
+          "traditional-videography",
           "album-design"
         ],
         "complimentaryItems": [
@@ -336,13 +386,24 @@
           "ta": ""
         },
         "services": [
-          "photography",
-          "videography",
+          "candid-photography",
+          "traditional-photography",
+          "cinematic-videography",
           "album-design",
           "photo-editing",
           "video-editing"
         ],
         "complimentaryItems": [
+          {
+            "label": {
+              "en": "Premium Pen Drive",
+              "ta": ""
+            },
+            "description": {
+              "en": "Your photographs and films delivered on a premium pen drive, in a presentation box.",
+              "ta": ""
+            }
+          },
           {
             "label": {
               "en": "Framed Portrait",
@@ -352,6 +413,16 @@
               "en": "One framed portrait of the couple, printed and framed for the house.",
               "ta": ""
             }
+          }
+        ],
+        "extras": [
+          {
+            "en": "Tour Photography",
+            "ta": ""
+          },
+          {
+            "en": "Tour Organizing",
+            "ta": ""
           }
         ]
       },
@@ -374,14 +445,35 @@
           "ta": ""
         },
         "services": [
-          "photography",
-          "videography",
+          "candid-photography",
+          "traditional-photography",
+          "cinematic-videography",
           "pre-wedding-photography",
           "album-design",
           "photo-editing",
           "video-editing"
         ],
         "complimentaryItems": [
+          {
+            "label": {
+              "en": "Premium Pen Drive",
+              "ta": ""
+            },
+            "description": {
+              "en": "Your photographs and films delivered on a premium pen drive, in a presentation box.",
+              "ta": ""
+            }
+          },
+          {
+            "label": {
+              "en": "Framed Portrait",
+              "ta": ""
+            },
+            "description": {
+              "en": "One framed portrait of the couple, printed and framed for the house.",
+              "ta": ""
+            }
+          },
           {
             "label": {
               "en": "Travel Suitcase",
@@ -391,6 +483,16 @@
               "en": "A branded travel suitcase, included with the package.",
               "ta": ""
             }
+          }
+        ],
+        "extras": [
+          {
+            "en": "Tour Photography",
+            "ta": ""
+          },
+          {
+            "en": "Tour Organizing",
+            "ta": ""
           }
         ]
       }
