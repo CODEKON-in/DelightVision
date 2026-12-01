@@ -9,7 +9,12 @@ import { AnimatedIcon } from "../components/AnimatedIcon";
 import { ui } from "../data/copy";
 import { business, telHref, whatsappHrefFor } from "../data/site";
 import { combos, serviceById, type Service } from "../data/services";
-import { HOME_PATH, navigate, packageDecorationsPathFor, packagePathFor } from "../lib/router";
+import {
+  HOME_PATH,
+  packageDecorationsPathFor,
+  packagePathFor,
+  routeLinkProps,
+} from "../lib/router";
 import { ComboDetail } from "../sections/ComboDetail";
 import { ServiceDetail } from "../sections/ServiceDetail";
 
@@ -19,14 +24,13 @@ import { ServiceDetail } from "../sections/ServiceDetail";
    Decorations page uses for "Back to Services". */
 function BackToPackages({ className = "" }: { className?: string }) {
   return (
-    <button
-      type="button"
-      onClick={() => navigate(`${HOME_PATH}#packages`)}
+    <a
+      {...routeLinkProps(`${HOME_PATH}#packages`)}
       className={`inline-flex min-h-12 items-center gap-2 type-nav text-base text-charcoal transition-colors hover:text-graphite ${className}`}
     >
       <span aria-hidden="true">&larr;</span>
       {ui.backToPackages}
-    </button>
+    </a>
   );
 }
 
@@ -78,13 +82,16 @@ export function PackageDetailPage({ comboId, tierName }: Props) {
      same page as the catalogue, showing only the designs this tier offers.
      With no designs to show it falls back to the service's own details,
      like every other card. */
-  const openCard = (service: Service) => {
-    if (combo && service.designs.length > 0 && packageDecorations.length > 0) {
-      navigate(packageDecorationsPathFor(combo.id, tier?.name));
-      return;
-    }
-    setOpenService(service);
-  };
+  /* The designs page for this option, when the card is the decoration
+     service and there are designs to show. Returned as a URL so the card
+     renders a real link; see the note in `routeLinkProps`. */
+  const pageFor = (service: Service): string | undefined =>
+    combo && service.designs.length > 0 && packageDecorations.length > 0
+      ? packageDecorationsPathFor(combo.id, tier?.name)
+      : undefined;
+
+  /* Only reached by a card with no page of its own; see Services.tsx. */
+  const openCard = (service: Service) => setOpenService(service);
 
   if (!combo) {
     return (
@@ -130,10 +137,9 @@ export function PackageDetailPage({ comboId, tierName }: Props) {
                   const active = t.name === tier?.name;
                   return (
                     <li key={t.name} className="border-b border-cream-dark last:border-0">
-                      <button
-                        type="button"
-                        onClick={() => navigate(packagePathFor(combo.id, t.name))}
-                        aria-pressed={active}
+                      <a
+                        {...routeLinkProps(packagePathFor(combo.id, t.name))}
+                        aria-current={active ? "page" : undefined}
                         className={[
                           "flex w-full items-baseline justify-between gap-4 rounded-xl px-3 py-3.5 text-left transition-colors",
                           active
@@ -157,7 +163,7 @@ export function PackageDetailPage({ comboId, tierName }: Props) {
                         <p className="type-price shrink-0 text-xl leading-none text-charcoal sm:text-2xl">
                           <Price value={t.price} />
                         </p>
-                      </button>
+                      </a>
                     </li>
                   );
                 })}
@@ -208,6 +214,7 @@ export function PackageDetailPage({ comboId, tierName }: Props) {
                     <ServiceCard
                       service={serviceById[id]}
                       index={i}
+                      href={pageFor(serviceById[id])}
                       onOpen={openCard}
                       /* The package's price covers these; a rate against
                          each one would read as an extra charge. */

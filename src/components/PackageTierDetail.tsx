@@ -8,7 +8,7 @@ import { CheckIcon, PhoneIcon, WhatsAppIcon } from "./icons";
 import { ui } from "../data/copy";
 import { business, telHref, whatsappHrefFor } from "../data/site";
 import { serviceById, type Combo, type ComboPriceTier } from "../data/services";
-import { navigate, packagePathFor } from "../lib/router";
+import { packagePathFor, routeLinkProps } from "../lib/router";
 
 /* One Bronze/Silver/Gold option of a combo package, opened up: what it
    costs, what it covers, and what it throws in. The same content the
@@ -21,6 +21,7 @@ function DetailBody({ combo, tier, onClose }: PackageTier & { onClose: () => voi
   const services = tier.includes.map((id) => serviceById[id]).filter(Boolean);
   const notice = combo.detail.notice;
   const conditions = combo.detail.conditions;
+  const packageLink = routeLinkProps(packagePathFor(combo.id, tier.name));
 
   return (
     <>
@@ -149,16 +150,19 @@ function DetailBody({ combo, tier, onClose }: PackageTier & { onClose: () => voi
 
         {/* The package's own page carries the same option with its service
             cards and, where it has them, its decoration designs. */}
-        <button
-          type="button"
-          onClick={() => {
+        {/* A real link, so it can be opened in a new tab like any other.
+            The dialog still closes on a plain click, before the navigation
+            `routeLinkProps` performs. */}
+        <a
+          href={packageLink.href}
+          onClick={(event) => {
             onClose();
-            navigate(packagePathFor(combo.id, tier.name));
+            packageLink.onClick(event);
           }}
           className="inline-flex min-h-12 items-center self-start type-nav text-base text-charcoal underline underline-offset-4 transition-colors hover:text-graphite"
         >
           {ui.viewPackagePage}
-        </button>
+        </a>
       </div>
 
       <div data-dialog-actions

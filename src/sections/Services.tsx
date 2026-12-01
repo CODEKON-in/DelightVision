@@ -4,7 +4,7 @@ import { SectionHeading } from "../components/SectionHeading";
 import { ServiceCard } from "../components/ServiceCard";
 import { ui } from "../data/copy";
 import { services, type Service } from "../data/services";
-import { DECORATIONS_PATH, navigate, servicePathFor } from "../lib/router";
+import { DECORATIONS_PATH, servicePathFor } from "../lib/router";
 import { ServiceDetail } from "./ServiceDetail";
 
 export function Services() {
@@ -15,17 +15,19 @@ export function Services() {
      designs (Decorations) and the one made up of individual services
      (Photography & Videography). Both are data checks, not hardcoded ids,
      so the next service of either kind needs no change here. */
-  const openCard = (service: Service) => {
-    if (service.designs.length > 0) {
-      navigate(DECORATIONS_PATH);
-      return;
-    }
-    if (service.subServices.length > 0) {
-      navigate(servicePathFor(service.id));
-      return;
-    }
-    setOpenService(service);
+  /* The page a card leads to, or undefined when it opens a dialog and so has
+     no address of its own. Returning the URL rather than navigating directly
+     lets the card render a real link, which is what makes these pages
+     reachable in a new tab and findable by a search engine. */
+  const pageFor = (service: Service): string | undefined => {
+    if (service.designs.length > 0) return DECORATIONS_PATH;
+    if (service.subServices.length > 0) return servicePathFor(service.id);
+    return undefined;
   };
+
+  /* Only reached by a card with no page of its own: one with a page renders
+     a link and never calls this. */
+  const openCard = (service: Service) => setOpenService(service);
 
   return (
     <section id="services" className="scroll-mt-20 bg-ivory py-[clamp(3.5rem,9vw,6rem)]">
@@ -48,7 +50,7 @@ export function Services() {
         >
           {services.map((service, i) => (
             <li key={service.id} className="h-full">
-              <ServiceCard service={service} index={i} onOpen={openCard} />
+              <ServiceCard service={service} index={i} href={pageFor(service)} onOpen={openCard} />
             </li>
           ))}
         </Reveal>

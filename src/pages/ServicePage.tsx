@@ -6,7 +6,7 @@ import { ServiceBody } from "../components/ServiceBody";
 import { ServiceCard } from "../components/ServiceCard";
 import { ui } from "../data/copy";
 import { packagesForService, serviceById, type Service } from "../data/services";
-import { HOME_PATH, navigate } from "../lib/router";
+import { HOME_PATH, routeLinkProps } from "../lib/router";
 import { ServiceDetail } from "../sections/ServiceDetail";
 
 /* Back to where the visitor came from, written out in words rather than
@@ -14,14 +14,13 @@ import { ServiceDetail } from "../sections/ServiceDetail";
    carries, and repeated at the foot of the page. */
 function BackToServices({ className = "" }: { className?: string }) {
   return (
-    <button
-      type="button"
-      onClick={() => navigate(`${HOME_PATH}#services`)}
+    <a
+      {...routeLinkProps(`${HOME_PATH}#services`)}
       className={`inline-flex min-h-12 items-center gap-2 type-nav text-base text-charcoal transition-colors hover:text-graphite ${className}`}
     >
       <span aria-hidden="true">&larr;</span>
       {ui.backToServices}
-    </button>
+    </a>
   );
 }
 

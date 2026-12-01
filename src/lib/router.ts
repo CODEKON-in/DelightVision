@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import type { MouseEvent as ReactMouseEvent } from "react";
 import { prefersReducedMotion } from "./motion";
 
 /* The whole router.
@@ -73,9 +74,6 @@ let pendingScroll: string | null = null;
 function publish() {
   const next = normalize(window.location.pathname);
   if (next === currentPath) return;
-  /* A Back or Forward press has its own scroll position to restore, so
-     drop any scroll a previous navigation left unused rather than letting
-     it fire a page later. */
   currentPath = next;
   for (const listener of listeners) listener();
 }
@@ -210,4 +208,30 @@ export function consumePendingScroll(): void {
   const target = pendingScroll;
   pendingScroll = null;
   if (target) scrollToTarget(target);
+}
+
+/* The props that turn any element into a real link to another page.
+
+   Every in-site link goes through here rather than calling `navigate` from a
+   button's onClick, because a button is not a link: it cannot be opened in a
+   new tab, it shows no destination on hover, it offers no "Copy link
+   address", and a search engine following the site has nothing to follow. An
+   anchor with an href gives all of that for free, and the handler below only
+   takes over the plain left-click that would otherwise reload the page.
+
+   Modified clicks — ctrl, cmd, shift, alt, middle button — are deliberately
+   left alone so the browser does what the visitor asked. */
+export function routeLinkProps(to: string): {
+  href: string;
+  onClick: (event: ReactMouseEvent) => void;
+} {
+  return {
+    href: to,
+    onClick: (event: ReactMouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      navigate(to);
+    },
+  };
 }

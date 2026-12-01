@@ -1,13 +1,15 @@
 {
-  "name": "dummysite",
+  "name": "delight-vision-site",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/generate-sitemap.mjs && tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "sitemap": "node scripts/generate-sitemap.mjs",
+    "format:content": "node scripts/format-content.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",

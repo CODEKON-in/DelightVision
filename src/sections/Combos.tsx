@@ -11,7 +11,7 @@ import { PhoneIcon } from "../components/icons";
 import { ui } from "../data/copy";
 import { telHref } from "../data/site";
 import { combos, serviceById, type Combo } from "../data/services";
-import { navigate, packagePathFor } from "../lib/router";
+import { packagePathFor, routeLinkProps } from "../lib/router";
 
 /* Bronze / Silver / Gold get their own accent colour on the active button,
    so the choice reads clearly even before it's tapped. Gold reuses the
@@ -80,12 +80,14 @@ function ComboCard({
   combo,
   comboIndex,
   selectedTierName,
-  onViewDetails,
+  detailsHref,
 }: {
   combo: Combo;
   comboIndex: number;
   selectedTierName: string;
-  onViewDetails: () => void;
+  /* The package's own page. A link rather than a handler, so the card can
+     be opened in a new tab and followed by a search engine. */
+  detailsHref: string;
 }) {
   const tiers = combo.priceTiers;
   const selectedTier = tiers.find((t) => t.name === selectedTierName) ?? tiers[0];
@@ -180,7 +182,7 @@ function ComboCard({
               variant="secondary"
               size="md"
               fullWidth
-              onClick={onViewDetails}
+              {...routeLinkProps(detailsHref)}
             >
               <span className="sm:hidden">{ui.viewPackShort}</span>
               <span className="hidden sm:inline">{ui.viewPackLong}</span>
@@ -232,7 +234,7 @@ export function Combos() {
                 combo={combo}
                 comboIndex={comboIndex}
                 selectedTierName={selectedTierName}
-                onViewDetails={() => navigate(packagePathFor(combo.id, selectedTierName))}
+                detailsHref={packagePathFor(combo.id, selectedTierName)}
               />
             </li>
           ))}

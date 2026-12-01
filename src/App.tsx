@@ -4,7 +4,9 @@ import { ErrorBoundary } from "./components/ErrorBoundary";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { ui } from "./data/copy";
-import { combos, serviceById } from "./data/services";
+import { combos, serviceById, services } from "./data/services";
+import { business } from "./data/site";
+import { applyPageMeta, summarise } from "./lib/meta";
 import {
   HOME_PATH,
   comboIdFromPath,
@@ -34,6 +36,10 @@ function Home() {
     </>
   );
 }
+
+/* The service whose page the Decorations catalogue is, for that page's
+   share image. Found by data rather than by id, like everywhere else. */
+const decorationService = services.find((service) => service.designs.length > 0);
 
 export default function App() {
   const path = useRoutePath();
@@ -114,27 +120,56 @@ export default function App() {
      unused until some later navigation spent it. */
   useLayoutEffect(consumePendingScroll, [path]);
 
-  /* So a bookmarked or shared Decorations/package link is named properly,
-     and the browser's own back button shows something meaningful in its
-     history. */
+  /* Each page describes itself: its own title, its own description, its own
+     share image and canonical URL.
+
+     A title alone was not enough. Every page shared the one description in
+     index.html, so a package link sent on WhatsApp — which is how this
+     business is actually passed around — previewed as the home page with no
+     picture of what was being shared. */
   useEffect(() => {
     if (onHome) {
-      document.title = ui.pageTitle;
+      applyPageMeta({
+        title: ui.pageTitle,
+        description: summarise(business.tagline ? `${business.description} ${business.tagline}` : business.description),
+        path: HOME_PATH,
+      });
       return;
     }
+
     if (route === "decorations") {
-      document.title = `${ui.decorationsTitle} — ${ui.pageTitle}`;
+      applyPageMeta({
+        title: `${ui.decorationsTitle} — ${ui.pageTitle}`,
+        description: summarise(
+          decorationService?.detail.about ||
+            `${ui.decorationsTitle} by ${business.name}.`
+        ),
+        path: path,
+        image: decorationService?.image,
+      });
       return;
     }
+
     if (route === "service") {
       const service = serviceId ? serviceById[serviceId] : undefined;
-      document.title = service ? `${service.name} — ${ui.pageTitle}` : ui.pageTitle;
+      applyPageMeta({
+        title: service ? `${service.name} — ${ui.pageTitle}` : ui.pageTitle,
+        description: summarise(service?.detail.about || service?.description || business.description),
+        path: path,
+        image: service?.image,
+      });
       return;
     }
+
     const combo = comboId ? combos.find((c) => c.id === comboId) : undefined;
     const name = combo && route === "package-decorations" ? `${ui.decorationsTitle} — ${combo.name}` : combo?.name;
-    document.title = name ? `${name} — ${ui.pageTitle}` : ui.pageTitle;
-  }, [onHome, route, comboId, serviceId]);
+    applyPageMeta({
+      title: name ? `${name} — ${ui.pageTitle}` : ui.pageTitle,
+      description: summarise(combo?.detail.about || combo?.blurb || business.description),
+      path: path,
+      image: combo?.image,
+    });
+  }, [onHome, route, comboId, serviceId, path]);
 
   return (
     <div className="min-h-screen bg-ivory">

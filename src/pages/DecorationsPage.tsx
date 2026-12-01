@@ -8,7 +8,7 @@ import { PhoneIcon, WhatsAppIcon } from "../components/icons";
 import { ui } from "../data/copy";
 import { business, telHref, whatsappHrefFor } from "../data/site";
 import { combos, services } from "../data/services";
-import { HOME_PATH, navigate, packagePathFor } from "../lib/router";
+import { HOME_PATH, packagePathFor, routeLinkProps } from "../lib/router";
 import { ServiceDetail } from "../sections/ServiceDetail";
 
 type BackLink = { label: string; to: string };
@@ -18,14 +18,13 @@ type BackLink = { label: string; to: string };
    it is there whichever end they finish at. */
 function Back({ link, className = "" }: { link: BackLink; className?: string }) {
   return (
-    <button
-      type="button"
-      onClick={() => navigate(link.to)}
+    <a
+      {...routeLinkProps(link.to)}
       className={`inline-flex min-h-12 items-center gap-2 type-nav text-base text-charcoal transition-colors hover:text-graphite ${className}`}
     >
       <span aria-hidden="true">&larr;</span>
       {link.label}
-    </button>
+    </a>
   );
 }
 

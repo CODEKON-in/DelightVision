@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { Price } from "./Price";
 import { AnimatedIcon } from "./AnimatedIcon";
 import { Button } from "./Button";
+import { routeLinkProps } from "../lib/router";
 import { Card } from "./Card";
 import { PlaceholderPhoto } from "./PlaceholderPhoto";
 import { iconFor } from "./serviceIcons";
@@ -23,6 +24,11 @@ type Props<T extends CardItem> = {
      the whole Decorations catalogue from the Services section, the one
      design a package includes from a package page. */
   onOpen: (service: T) => void;
+  /* Where the card's button goes, when it opens a page rather than a
+     dialog. Supplied so the button can be a real link: openable in a new
+     tab, and followable by a search engine. A card that opens a dialog has
+     no URL and leaves this unset. */
+  href?: string;
   /* Draw the card's icon on mount instead of waiting to be scrolled to.
      Set inside a dialog, where a scroll-triggered icon would never be
      reached and so would stay invisible. */
@@ -49,6 +55,7 @@ type Props<T extends CardItem> = {
    row of cards lines up. */
 export function ServiceCard<T extends CardItem>({
   service,
+  href,
   index,
   onOpen,
   immediateIcon = false,
@@ -106,7 +113,7 @@ export function ServiceCard<T extends CardItem>({
             size="md"
             fullWidth
             className="mt-3 sm:mt-4"
-            onClick={() => onOpen(service)}
+            {...(href ? routeLinkProps(href) : { onClick: () => onOpen(service) })}
           >
             <span className="xs:hidden">{cta.short}</span>
             <span className="hidden xs:inline">{cta.long}</span>

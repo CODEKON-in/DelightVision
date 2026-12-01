@@ -1,0 +1,9 @@
+# Normalise line endings so a file is the same on every machine.
+* text=auto
+
+# These are written by tools, not by hand: the content manager, and the
+# build's sitemap step. All of them emit LF, so asking Git to keep CRLF in
+# the working tree would leave the files permanently marked as modified.
+content/*.json   text eol=lf
+public/sitemap.xml text eol=lf
+public/robots.txt  text eol=lf

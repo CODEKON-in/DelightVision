@@ -7,6 +7,9 @@ const addressParts = (companyData.address ?? "").split(",").map((part) => part.t
 export const business = {
   name: getLocalizedText(companyData.name, "en"),
   tagline: getLocalizedText(companyData.tagline, "en"),
+  /* One sentence on what the business does, used where a page needs to
+     describe the site rather than itself. */
+  description: getLocalizedText(companyData.description, "en"),
   phoneDisplay: companyData.phone,
   phoneDial: companyData.phoneDial,
   whatsappNumber: companyData.whatsapp,
